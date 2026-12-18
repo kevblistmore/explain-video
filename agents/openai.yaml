@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain Video"
+  short_description: "Animate an example and save a replayable lesson"
+  default_prompt: "Use $explain-video to teach this concept with a narrated visual example and a replayable lesson."

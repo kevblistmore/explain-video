@@ -1,0 +1,78 @@
+{
+  "stage": {
+    "when": "Draw scenes around the actual mechanism, using full-frame geometry, code, labels, or custom layouts that change with the narration.",
+    "authoring": {
+      "canvas": "1920 × 1080. Keep the essential visual content above y=920 for automatic captions. Text y coordinates mark the baseline. Layer order is paint order.",
+      "storyboard": "Put this example under scenes. Each scene has narration equal to its beats joined with a space, with 1–12 beats up to 100 characters per beat. Keep a takeaway on the final scene.",
+      "layers": "Use rect, circle, path, text, group, or use. Geometry and text are JSON data. Colors are #rrggbb or none. Paths accept SVG path commands and numeric coordinates. Groups take children, and use takes the name of a definition in the storyboard-level symbols map.",
+      "timing": "At 0 the first beat starts, at 1 the second starts, and at beats.length the scene ends. Fractional times are allowed. Frames for a layer must increase. Frames can change x, y, scale, rotate, and opacity, plus draw on paths. Set ease to smooth, linear, out, or hold. Keep symbol definitions static and animate their uses."
+    },
+    "example": {
+      "title": "Read then update",
+      "narration": "The reader loads revision 41 before the write starts. The update stores revision 42 as the current value.",
+      "beats": [
+        "The reader loads revision 41 before the write starts.",
+        "The update stores revision 42 as the current value."
+      ],
+      "duration_s": 7,
+      "diagram": "stage",
+      "stage": {
+        "background": "#112233",
+        "layers": [
+          { "kind": "rect", "x": 240, "y": 350, "w": 640, "h": 300, "radius": 24, "fill": "#263b48" },
+          { "kind": "text", "x": 560, "y": 520, "text": "revision 41", "anchor": "middle", "font": "mono", "fill": "#ffffff" },
+          { "kind": "path", "d": "M 900 500 L 1010 500 M 990 480 L 1010 500 L 990 520", "sw": 6, "stroke": "#7ee3be", "draw": 0, "frames": [{ "at": 1, "draw": 0 }, { "at": 1.3, "draw": 1 }] },
+          { "kind": "group", "x": 1040, "y": 350, "opacity": 0, "frames": [{ "at": 1, "opacity": 0 }, { "at": 1.3, "opacity": 1 }], "children": [
+            { "kind": "rect", "w": 640, "h": 300, "radius": 24, "fill": "#285651" },
+            { "kind": "text", "x": 320, "y": 170, "text": "revision 42", "anchor": "middle", "font": "mono", "fill": "#ffffff" }
+          ] }
+        ]
+      },
+      "takeaway": "A snapshot read does not change when the stored value is replaced."
+    }
+  },
+  "compare": {
+    "when": "Side-by-side panels: snapshot vs live, before vs after, expected vs actual.",
+    "example": { "diagram": "compare", "compare": { "left": { "title": "Before", "body": "…", "footer": "…", "color": "BLUE" }, "right": { "title": "After", "body": "…", "footer": "…", "color": "GREEN" } } }
+  },
+  "timeline": {
+    "when": "Ordered events on a horizontal line; dots fill in as the scene plays.",
+    "example": { "diagram": "timeline", "timeline": { "title": "…", "steps": ["step 1", "step 2", "step 3"] } }
+  },
+  "cause_effect": {
+    "when": "2-4 cards with arrows: cause → effect → fix; symptom → why → root.",
+    "example": { "diagram": "cause_effect", "cause_effect": { "header": "Cause -> effect -> fix", "cards": [{ "title": "Cause", "body": "…", "color": "ORANGE" }, { "title": "Effect", "body": "…", "color": "RED" }, { "title": "Fix", "body": "…", "color": "GREEN" }] } }
+  },
+  "code_focus": {
+    "when": "A few code lines with a highlight band. Supply scene.code (up to 4 lines). With explicit beats, use focusLines for one 1-based line per beat or 0 to clear the highlight.",
+    "example": { "diagram": "code_focus", "code": "const live = bridge.get()?.overlays || {};\nfor (const id of Object.keys(live)) { … }" }
+  },
+  "event_loop": {
+    "when": "JS runtime: call stack + Web APIs + micro/macrotask queues. setTimeout-vs-Promise ordering, async sequencing.",
+    "example": { "diagram": "event_loop", "event_loop": { "title": "…", "steps": [{ "stack": ["main()"], "webapis": ["timer: cb (0 ms)"], "micro": ["then(fn)"], "macro": [], "note": "…", "highlight": "micro" }] } }
+  },
+  "cache_box": {
+    "when": "Cache slots + backing store: hit/miss/write arrows, fresh/hit/stale/evicted states, TTL badges.",
+    "example": { "diagram": "cache_box", "cache_box": { "title": "LLM Redis cache", "store": "OpenAI API", "capacity": 4, "steps": [{ "entries": [{ "key": "a0c7…1a8e", "value": "\"…\"", "state": "fresh", "ttl": "ttl 30d" }], "op": { "type": "read", "key": "a0c7…1a8e", "result": "hit" }, "note": "…" }] } }
+  },
+  "interleave_lanes": {
+    "when": "Race conditions, stale closures, lost updates: 2-4 actor lanes on a shared tick axis with a sweeping cursor and shared-state ticker.",
+    "example": { "diagram": "interleave_lanes", "interleave_lanes": { "title": "…", "maxT": 5, "lanes": [{ "name": "React (snapshot)", "ops": [{ "t": 0, "label": "read x = {}", "kind": "read", "note": "…" }] }], "shared": { "name": "bridge.overlays", "snapshots": [{ "t": 1, "value": "{ TRAVELERS_OVERLAY }" }] } } }
+  },
+  "queue_track": {
+    "when": "Message/send queues, ACK gating, buffering, in-order delivery. values[0] is the head (leaves next).",
+    "example": { "diagram": "queue_track", "queue_track": { "title": "…", "producer": "UI actions", "consumer": "socket.send — awaits ACK", "steps": [{ "values": ["head", "next"], "op": { "type": "dequeue", "value": "head" }, "highlight": 0, "note": "…" }] } }
+  },
+  "pubsub_fanout": {
+    "when": "Event buses, watcher/observer fan-out: publisher → topic → N subscribers with statuses (ok/slow/error/busy).",
+    "example": { "diagram": "pubsub_fanout", "pubsub_fanout": { "title": "…", "publisher": "Bridge state change", "topic": "watcherPlex", "steps": [{ "event": "state Δ", "phase": "fanout", "subscribers": [{ "label": "AccomSearchWatcher", "status": "busy", "detail": "isBusy() = true" }], "note": "…" }] } }
+  },
+  "retry_ladder": {
+    "when": "Retry/backoff: attempts ladder with growing wait bars. Transient failures, rate limits, TOCTOU retries.",
+    "example": { "diagram": "retry_ladder", "retry_ladder": { "title": "…", "target": "Duffel bookings API", "policy": "max 3 · expo backoff · jitter", "attempts": [{ "result": "fail", "detail": "429 rate limited", "note": "…", "backoff": "wait 2s + jitter" }, { "result": "ok", "detail": "booked · 412 ms" }] } }
+  },
+  "_split_layout": {
+    "when": "Compose two blocks in one scene (producer/consumer = lanes + queue). Set scene.layout = \"split\" and scene.secondary = { diagram, <config> }.",
+    "example": { "layout": "split", "diagram": "interleave_lanes", "interleave_lanes": { "…": "…" }, "secondary": { "diagram": "queue_track", "queue_track": { "…": "…" } } }
+  }
+}
