@@ -1,4 +1,4 @@
-# Explain Video
+# Explain code via video
 
 ## For humans
 
