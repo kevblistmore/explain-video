@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,133
+You've got twelve fence panels, each a metre long.
+
+2
+00:00:03,133 --> 00:00:08,067
+The distance around is called the perimeter. Add all four sides and you get twelve metres.
+
+3
+00:00:08,067 --> 00:00:13,600
+Give each plant a square metre. Five fit inside, so the area is five square metres.
+
+4
+00:00:13,600 --> 00:00:16,500
+Could the same fence give you room for more plants?
+
+5
+00:00:16,500 --> 00:00:18,900
+Let’s try those twelve panels again.
+
+6
+00:00:18,900 --> 00:00:22,867
+Spread the top and bottom apart. Move one end plant with each.
+
+7
+00:00:22,867 --> 00:00:26,067
+Slide the ends in. That leaves four spare panels.
+
+8
+00:00:26,067 --> 00:00:29,900
+Turn those panels to fill the gaps. Now the garden is square.
+
+9
+00:00:29,900 --> 00:00:34,167
+Each side measures three metres. The perimeter is still twelve metres.
+
+10
+00:00:34,167 --> 00:00:38,300
+Four more plants fit! Three rows of three give you nine square metres.
+
+11
+00:00:38,300 --> 00:00:43,000
+Perimeter measures the distance around. Area measures the space inside.

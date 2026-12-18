@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+At this coffee shop, Monday's only customer waited two minutes.
+
+2
+00:00:04,000 --> 00:00:07,667
+On Tuesday, three customers waited six minutes each.
+
+3
+00:00:07,667 --> 00:00:12,167
+Averaging those two days gives four minutes. Is that the average per customer?
+
+4
+00:00:12,167 --> 00:00:15,800
+That gives one person on Monday as much weight as three on Tuesday.
+
+5
+00:00:15,800 --> 00:00:18,333
+Give each customer the same share instead.
+
+6
+00:00:18,333 --> 00:00:22,333
+Monday now counts for one quarter, and Tuesday for three quarters.
+
+7
+00:00:22,333 --> 00:00:26,800
+Twenty minutes divided by four customers gives five minutes on average.
+
+8
+00:00:26,800 --> 00:00:30,700
+What if two people came each day, with the same daily averages?
+
+9
+00:00:30,700 --> 00:00:34,700
+Now each day really is half the customers. Four minutes works.
+
+10
+00:00:34,700 --> 00:00:38,933
+For the overall average, weight each group's average by its size.

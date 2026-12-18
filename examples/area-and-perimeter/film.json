@@ -1,0 +1,1009 @@
+{
+  "prompt": "I keep mixing up area and perimeter. Can you show me how two gardens can need the same amount of fence but have different amounts of space? Make a short narrated video.",
+  "title": "How much garden can twelve panels enclose?",
+  "concept": "Area and perimeter of rectangular gardens",
+  "misconception": "Using the same amount of fence always leaves the same amount of planting space.",
+  "mechanism": "Move two panels from each long side to extend the short sides. A five by one rectangle becomes a three by three square. Both boundaries use twelve one-metre panels, but four more square metres fit inside the square.",
+  "rule": "Perimeter measures the distance around. Area measures the space inside.",
+  "evidence": [
+    "Illustrative model. Both gardens are flat rectangles. Each fence panel marks one metre with no gaps or extra corner length. The drawn thickness of a panel is symbolic.",
+    "Each seedling occupies one square metre, a square one metre on each side.",
+    "With 12 m of fence the length plus the width is 6 m. Calculated (length, width, perimeter, area) for three integer layouts: (5,1,12,5), (4,2,12,8), (3,3,12,9).",
+    "Five plus one plus five plus one and three plus three plus three plus three both equal 12 m. The second garden gains 9 minus 5 = 4 square metres."
+  ],
+  "examples": {
+    "required": [
+      "same twelve panels",
+      "four extra places",
+      "small whole units"
+    ],
+    "candidates": [
+      {
+        "name": "One row and a square",
+        "parts": [
+          "five by one garden",
+          "three by three garden"
+        ],
+        "evidence": {
+          "same twelve panels": "5 + 1 + 5 + 1 = 3 + 3 + 3 + 3 = 12.",
+          "four extra places": "The first garden holds five unit squares. The second holds nine.",
+          "small whole units": "Each side is a whole number from one to five."
+        }
+      },
+      {
+        "name": "Two rows and a square",
+        "parts": [
+          "four by two garden",
+          "three by three garden"
+        ],
+        "evidence": {
+          "same twelve panels": "4 + 2 + 4 + 2 = 3 + 3 + 3 + 3 = 12.",
+          "small whole units": "Both gardens fit whole square metres, with sides of two, three or four metres."
+        }
+      }
+    ]
+  },
+  "views": {
+    "required": [
+      "follow the panels",
+      "count equal squares",
+      "compare both results"
+    ],
+    "candidates": [
+      {
+        "name": "Two garden plans at the same scale",
+        "parts": [
+          "panel boundary",
+          "planted unit squares",
+          "sums and products"
+        ],
+        "evidence": {
+          "follow the panels": "On the right, lift four matching marked panels and follow their bolts to the new positions on the sides.",
+          "count equal squares": "Every 136-pixel square has one seedling. Four new seedlings have flowers.",
+          "compare both results": "Leave the first garden, its boundary sum and its planting area visible when the second garden changes."
+        }
+      },
+      {
+        "name": "Two bar charts",
+        "parts": [
+          "distance bars",
+          "area bars"
+        ],
+        "evidence": {
+          "compare both results": "A pair of equal bars shows the distances, and unequal bars show the areas."
+        }
+      }
+    ]
+  },
+  "symbols": {
+    "plank": [
+      {
+        "kind": "rect",
+        "x": -67,
+        "y": -13,
+        "w": 134,
+        "h": 26,
+        "radius": 6,
+        "fill": "#81401C"
+      },
+      {
+        "kind": "rect",
+        "x": -64,
+        "y": -10,
+        "w": 128,
+        "h": 17,
+        "radius": 4,
+        "fill": "#DE8746"
+      },
+      {
+        "kind": "path",
+        "d": "M -55 -5 H -22 M -10 -5 H 33 M 25 2 H 52",
+        "stroke": "#FBBE7B",
+        "sw": 3
+      },
+      {
+        "kind": "circle",
+        "x": -54,
+        "r": 3.5,
+        "fill": "#773718"
+      },
+      {
+        "kind": "circle",
+        "x": 54,
+        "r": 3.5,
+        "fill": "#773718"
+      }
+    ],
+    "end plank": [
+      {
+        "kind": "use",
+        "name": "plank",
+        "rotate": 90
+      }
+    ],
+    "three planks": [
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": -136
+      },
+      {
+        "kind": "use",
+        "name": "plank"
+      },
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": 136
+      }
+    ],
+    "hinge": [
+      {
+        "kind": "circle",
+        "r": 17,
+        "fill": "#203E42"
+      },
+      {
+        "kind": "circle",
+        "r": 11,
+        "fill": "#FFCF44"
+      },
+      {
+        "kind": "path",
+        "d": "M -4 4 L 4 -4",
+        "stroke": "#614416",
+        "sw": 4
+      }
+    ],
+    "frame": [
+      {
+        "kind": "use",
+        "name": "three planks",
+        "y": -68
+      },
+      {
+        "kind": "use",
+        "name": "three planks",
+        "y": 68
+      },
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": -272,
+        "y": -68
+      },
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": 272,
+        "y": -68
+      },
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": -272,
+        "y": 68
+      },
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": 272,
+        "y": 68
+      },
+      {
+        "kind": "use",
+        "name": "end plank",
+        "x": -340
+      },
+      {
+        "kind": "use",
+        "name": "end plank",
+        "x": 340
+      }
+    ],
+    "seedling": [
+      {
+        "kind": "path",
+        "d": "M -28 32 Q 0 14 28 32 Q 0 47 -28 32 Z",
+        "fill": "#9CC17D"
+      },
+      {
+        "kind": "path",
+        "d": "M 0 30 Q -1 7 -15 -5 M -2 16 Q 3 0 18 -11",
+        "stroke": "#14563C",
+        "sw": 6
+      },
+      {
+        "kind": "path",
+        "d": "M -5 7 C -37 12 -39 -13 -43 -25 C -15 -26 -2 -16 -5 7 Z",
+        "fill": "#438343",
+        "stroke": "#185A39",
+        "sw": 4
+      },
+      {
+        "kind": "path",
+        "d": "M 4 -1 C -3 -32 27 -38 43 -36 C 40 -16 32 4 4 -1 Z",
+        "fill": "#72AB49",
+        "stroke": "#185A39",
+        "sw": 4
+      },
+      {
+        "kind": "path",
+        "d": "M -5 7 L -26 -11 M 4 -1 L 26 -21",
+        "stroke": "#185A39",
+        "sw": 3
+      }
+    ],
+    "soil": [
+      {
+        "kind": "rect",
+        "x": -53,
+        "y": -53,
+        "w": 106,
+        "h": 106,
+        "radius": 9,
+        "fill": "#D7E8B1",
+        "stroke": "#759B62",
+        "sw": 3
+      },
+      {
+        "kind": "circle",
+        "x": -42,
+        "y": 27,
+        "r": 4,
+        "fill": "#B3CB8C"
+      },
+      {
+        "kind": "circle",
+        "x": 38,
+        "y": 38,
+        "r": 4,
+        "fill": "#B3CB8C"
+      },
+      {
+        "kind": "circle",
+        "x": -25,
+        "y": -39,
+        "r": 4,
+        "fill": "#B3CB8C"
+      }
+    ],
+    "plant": [
+      {
+        "kind": "use",
+        "name": "soil"
+      },
+      {
+        "kind": "use",
+        "name": "seedling"
+      }
+    ],
+    "flower": [
+      {
+        "kind": "circle",
+        "r": 8,
+        "x": -10,
+        "fill": "#FFBD23"
+      },
+      {
+        "kind": "circle",
+        "r": 8,
+        "x": 10,
+        "fill": "#FFBD23"
+      },
+      {
+        "kind": "circle",
+        "r": 8,
+        "y": -10,
+        "fill": "#FFBD23"
+      },
+      {
+        "kind": "circle",
+        "r": 8,
+        "y": 10,
+        "fill": "#FFBD23"
+      },
+      {
+        "kind": "circle",
+        "r": 7,
+        "fill": "#823F18"
+      }
+    ],
+    "new plant": [
+      {
+        "kind": "use",
+        "name": "soil"
+      },
+      {
+        "kind": "path",
+        "d": "M 0 16 L -1 -26",
+        "stroke": "#14563C",
+        "sw": 5
+      },
+      {
+        "kind": "use",
+        "name": "seedling"
+      },
+      {
+        "kind": "use",
+        "name": "flower",
+        "x": -1,
+        "y": -27
+      }
+    ],
+    "row of three": [
+      {
+        "kind": "use",
+        "name": "plant",
+        "x": -136
+      },
+      {
+        "kind": "use",
+        "name": "plant"
+      },
+      {
+        "kind": "use",
+        "name": "plant",
+        "x": 136
+      }
+    ],
+    "first row": [
+      {
+        "kind": "use",
+        "name": "plant",
+        "x": -272
+      },
+      {
+        "kind": "use",
+        "name": "row of three"
+      },
+      {
+        "kind": "use",
+        "name": "plant",
+        "x": 272
+      }
+    ],
+    "garden question": [
+      {
+        "kind": "text",
+        "text": "How much garden can we fence in?",
+        "anchor": "middle",
+        "size": 74,
+        "weight": 750,
+        "fill": "#153D36"
+      }
+    ],
+    "panel key": [
+      {
+        "kind": "use",
+        "name": "plank",
+        "x": -138,
+        "y": -15
+      },
+      {
+        "kind": "text",
+        "text": "1 metre",
+        "x": -39,
+        "size": 46,
+        "weight": 650,
+        "fill": "#894719"
+      }
+    ],
+    "comparison": [
+      {
+        "kind": "text",
+        "text": "Same fence, four more plants",
+        "anchor": "middle",
+        "size": 76,
+        "weight": 750,
+        "fill": "#153D36"
+      }
+    ],
+    "long dimensions": [
+      {
+        "kind": "text",
+        "text": "5 m",
+        "y": -100,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "5 m",
+        "y": 134,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "1 m",
+        "x": -407,
+        "y": 16,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "1 m",
+        "x": 407,
+        "y": 16,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      }
+    ],
+    "square dimensions": [
+      {
+        "kind": "text",
+        "text": "3 m",
+        "y": -236,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "3 m",
+        "y": 270,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "3 m",
+        "x": -271,
+        "y": 16,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      },
+      {
+        "kind": "text",
+        "text": "3 m",
+        "x": 271,
+        "y": 16,
+        "anchor": "middle",
+        "size": 46,
+        "weight": 650,
+        "fill": "#873E18"
+      }
+    ],
+    "perimeter key": [
+      {
+        "kind": "text",
+        "text": "Perimeter",
+        "x": -362,
+        "size": 46,
+        "weight": 700,
+        "fill": "#874119"
+      }
+    ],
+    "area key": [
+      {
+        "kind": "text",
+        "text": "Area",
+        "x": -362,
+        "size": 46,
+        "weight": 700,
+        "fill": "#195A40"
+      }
+    ],
+    "first perimeter": [
+      {
+        "kind": "use",
+        "name": "perimeter key"
+      },
+      {
+        "kind": "text",
+        "text": "5 + 1 + 5 + 1 =",
+        "anchor": "end",
+        "x": 188,
+        "size": 46,
+        "weight": 500,
+        "fill": "#874119"
+      },
+      {
+        "kind": "text",
+        "text": "12 m",
+        "x": 211,
+        "size": 55,
+        "weight": 750,
+        "fill": "#874119"
+      }
+    ],
+    "second perimeter": [
+      {
+        "kind": "use",
+        "name": "perimeter key"
+      },
+      {
+        "kind": "text",
+        "text": "3 + 3 + 3 + 3 =",
+        "anchor": "end",
+        "x": 188,
+        "size": 46,
+        "weight": 500,
+        "fill": "#874119"
+      },
+      {
+        "kind": "text",
+        "text": "12 m",
+        "x": 211,
+        "size": 55,
+        "weight": 750,
+        "fill": "#874119"
+      }
+    ],
+    "first area": [
+      {
+        "kind": "use",
+        "name": "area key"
+      },
+      {
+        "kind": "text",
+        "text": "5 × 1 =",
+        "anchor": "end",
+        "x": 188,
+        "size": 46,
+        "weight": 500,
+        "fill": "#195A40"
+      },
+      {
+        "kind": "text",
+        "text": "5 m²",
+        "x": 211,
+        "size": 55,
+        "weight": 750,
+        "fill": "#195A40"
+      }
+    ],
+    "second area": [
+      {
+        "kind": "use",
+        "name": "area key"
+      },
+      {
+        "kind": "text",
+        "text": "3 × 3 =",
+        "anchor": "end",
+        "x": 188,
+        "size": 46,
+        "weight": 500,
+        "fill": "#195A40"
+      },
+      {
+        "kind": "text",
+        "text": "9 m²",
+        "x": 211,
+        "size": 55,
+        "weight": 750,
+        "fill": "#195A40"
+      }
+    ],
+    "divider": [
+      {
+        "kind": "path",
+        "d": "M 0 -346 V 364",
+        "stroke": "#D5D6C5",
+        "sw": 3
+      }
+    ],
+    "left seedling": [
+      {
+        "kind": "use",
+        "name": "plant"
+      }
+    ],
+    "right seedling": [
+      {
+        "kind": "use",
+        "name": "plant"
+      }
+    ],
+    "upper run": [
+      {
+        "kind": "use",
+        "name": "three planks"
+      }
+    ],
+    "lower run": [
+      {
+        "kind": "use",
+        "name": "three planks"
+      }
+    ],
+    "left end": [
+      {
+        "kind": "use",
+        "name": "end plank"
+      }
+    ],
+    "right end": [
+      {
+        "kind": "use",
+        "name": "end plank"
+      }
+    ],
+    "top left board": [
+      {
+        "kind": "use",
+        "name": "plank"
+      },
+      {
+        "kind": "use",
+        "name": "hinge"
+      }
+    ],
+    "top right board": [
+      {
+        "kind": "use",
+        "name": "plank"
+      },
+      {
+        "kind": "use",
+        "name": "hinge"
+      }
+    ],
+    "bottom left board": [
+      {
+        "kind": "use",
+        "name": "plank"
+      },
+      {
+        "kind": "use",
+        "name": "hinge"
+      }
+    ],
+    "bottom right board": [
+      {
+        "kind": "use",
+        "name": "plank"
+      },
+      {
+        "kind": "use",
+        "name": "hinge"
+      }
+    ],
+    "left extensions": [
+      {
+        "kind": "use",
+        "name": "end plank",
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "end plank",
+        "y": 136
+      },
+      {
+        "kind": "use",
+        "name": "hinge",
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "hinge",
+        "y": 136
+      }
+    ],
+    "right extensions": [
+      {
+        "kind": "use",
+        "name": "end plank",
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "end plank",
+        "y": 136
+      },
+      {
+        "kind": "use",
+        "name": "hinge",
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "hinge",
+        "y": 136
+      }
+    ],
+    "four flowers": [
+      {
+        "kind": "use",
+        "name": "new plant",
+        "x": 0,
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "new plant",
+        "x": 136,
+        "y": -136
+      },
+      {
+        "kind": "use",
+        "name": "new plant",
+        "x": -136,
+        "y": 136
+      },
+      {
+        "kind": "use",
+        "name": "new plant",
+        "x": 0,
+        "y": 136
+      }
+    ]
+  },
+  "slots": {
+    "headline": [
+      960,
+      109
+    ],
+    "key": [
+      960,
+      221
+    ],
+    "split": [
+      960,
+      526
+    ],
+    "solo": [
+      960,
+      450
+    ],
+    "solo sum": [
+      960,
+      787
+    ],
+    "solo product": [
+      960,
+      875
+    ],
+    "first": [
+      480,
+      450
+    ],
+    "left sum": [
+      480,
+      787
+    ],
+    "left product": [
+      480,
+      875
+    ],
+    "second": [
+      1440,
+      450
+    ],
+    "right sum": [
+      1440,
+      787
+    ],
+    "right product": [
+      1440,
+      875
+    ],
+    "top": [
+      1440,
+      382
+    ],
+    "bottom": [
+      1440,
+      518
+    ],
+    "west": [
+      1100,
+      450
+    ],
+    "east": [
+      1780,
+      450
+    ],
+    "nw": [
+      1168,
+      382
+    ],
+    "ne": [
+      1712,
+      382
+    ],
+    "sw": [
+      1168,
+      518
+    ],
+    "se": [
+      1712,
+      518
+    ],
+    "free nw": [
+      1168,
+      246
+    ],
+    "free ne": [
+      1712,
+      246
+    ],
+    "free sw": [
+      1168,
+      654
+    ],
+    "free se": [
+      1712,
+      654
+    ],
+    "new top": [
+      1440,
+      246
+    ],
+    "new bottom": [
+      1440,
+      654
+    ],
+    "new west": [
+      1236,
+      450
+    ],
+    "new east": [
+      1644,
+      450
+    ],
+    "upper left": [
+      1168,
+      314
+    ],
+    "lower right": [
+      1712,
+      586
+    ],
+    "left plant": [
+      1168,
+      450
+    ],
+    "right plant": [
+      1712,
+      450
+    ],
+    "upper plant": [
+      1304,
+      314
+    ],
+    "lower plant": [
+      1576,
+      586
+    ]
+  },
+  "scenes": [
+    {
+      "title": "Rearranging the same twelve fence panels",
+      "background": "#FAF7ED",
+      "beats": [
+        {
+          "say": "You've got twelve fence panels, each a metre long.",
+          "show": {
+            "garden question": "headline",
+            "panel key": "key",
+            "frame": "solo"
+          }
+        },
+        {
+          "say": "The distance around is called the perimeter. Add all four sides and you get twelve metres.",
+          "show": {
+            "long dimensions": "solo",
+            "first perimeter": "solo sum"
+          }
+        },
+        {
+          "say": "Give each plant a square metre. Five fit inside, so the area is five square metres.",
+          "show": {
+            "first row": "solo",
+            "first area": "solo product"
+          }
+        },
+        {
+          "say": "Could the same fence give you room for more plants?",
+          "hide": [
+            "panel key"
+          ],
+          "move": {
+            "frame": "first",
+            "long dimensions": "first",
+            "first perimeter": "left sum",
+            "first row": "first",
+            "first area": "left product"
+          }
+        },
+        {
+          "say": "Let’s try those twelve panels again.",
+          "show": {
+            "divider": "split",
+            "row of three": "second",
+            "left seedling": "left plant",
+            "right seedling": "right plant",
+            "upper run": "top",
+            "lower run": "bottom",
+            "left end": "west",
+            "right end": "east",
+            "top left board": "nw",
+            "top right board": "ne",
+            "bottom left board": "sw",
+            "bottom right board": "se"
+          }
+        },
+        {
+          "say": "Spread the top and bottom apart. Move one end plant with each.",
+          "move": {
+            "top left board": "free nw",
+            "top right board": "free ne",
+            "bottom left board": "free sw",
+            "bottom right board": "free se",
+            "upper run": "new top",
+            "lower run": "new bottom",
+            "left seedling": "upper left",
+            "right seedling": "lower right"
+          }
+        },
+        {
+          "say": "Slide the ends in. That leaves four spare panels.",
+          "move": {
+            "left end": "new west",
+            "right end": "new east",
+            "left seedling": "upper plant",
+            "right seedling": "lower plant"
+          }
+        },
+        {
+          "say": "Turn those panels to fill the gaps. Now the garden is square.",
+          "hide": [
+            "top left board",
+            "top right board",
+            "bottom left board",
+            "bottom right board"
+          ],
+          "show": {
+            "left extensions": "new west",
+            "right extensions": "new east"
+          }
+        },
+        {
+          "say": "Each side measures three metres. The perimeter is still twelve metres.",
+          "show": {
+            "square dimensions": "second",
+            "second perimeter": "right sum"
+          },
+          "hide": [
+            "garden question"
+          ]
+        },
+        {
+          "say": "Four more plants fit! Three rows of three give you nine square metres.",
+          "show": {
+            "four flowers": "second",
+            "comparison": "headline",
+            "second area": "right product"
+          }
+        },
+        {
+          "say": "Perimeter measures the distance around. Area measures the space inside.",
+          "focus": [
+            "first perimeter",
+            "second perimeter",
+            "first area",
+            "second area"
+          ]
+        }
+      ]
+    }
+  ]
+}

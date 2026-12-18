@@ -1,0 +1,1042 @@
+{
+  "prompt": "I searched for Paris, then Rome. Rome appeared first, but a second later Paris replaced it even though the search box still said Rome. Why? Show me the exact moment it goes wrong and how to fix it in JavaScript.",
+  "title": "Why did Paris replace Rome?",
+  "concept": "Out-of-order search results in JavaScript",
+  "misconception": "When the latest search has returned, an earlier search can no longer change the list.",
+  "mechanism": "In this example, each search resumes independently after await. The late Paris reply calls show(rows) after Rome already did. That second write replaces the results while the input keeps its own value.",
+  "rule": "When searches overlap, let only the newest search update the results.",
+  "evidence": [
+    "The question supplies the search order, the display order and the one-second gap. No source code or application trace was provided. This film demonstrates one possible cause, with timing slowed for inspection.",
+    "In a local JavaScript experiment, lookup returned a pending promise for each city. The box changed from Paris to Rome before either promise resolved. I resolved Rome first, then Paris. The experiment controls order and does not measure network time.",
+    "Without a guard, the observed pairs of box and results at each call to show were [Rome, Rome] then [Rome, Paris]. The box was set only when a search began.",
+    "With a counter shared by the two calls for this search box, Paris received 1 and Rome received 2. After awaiting lookup, each call compared its saved id to latest. Only [Rome, Rome] was written.",
+    "The displayed JavaScript uses lookup(city) for the asynchronous search and show(rows) for the synchronous result update. The example covers successful replies."
+  ],
+  "examples": {
+    "required": [
+      "same input",
+      "late write",
+      "controlled replay"
+    ],
+    "candidates": [
+      {
+        "name": "Paris then Rome, Rome finishes first",
+        "parts": [
+          "Paris",
+          "Rome",
+          "input",
+          "result list",
+          "request counter"
+        ],
+        "evidence": {
+          "same input": "Both searches use one field. It stays on Rome after the second search begins.",
+          "late write": "Resolving Paris after Rome caused a second call to show with Paris results.",
+          "controlled replay": "Checking the saved request number after await prevented the second write with the same response order."
+        }
+      },
+      {
+        "name": "Paris completes before Rome starts",
+        "parts": [
+          "Paris",
+          "Rome",
+          "input",
+          "result list"
+        ],
+        "evidence": {
+          "same input": "The same box changes from Paris to Rome. By then the Paris call has already finished."
+        }
+      }
+    ]
+  },
+  "views": {
+    "required": [
+      "separate box and results",
+      "arrival before write",
+      "same reply blocked",
+      "JavaScript"
+    ],
+    "candidates": [
+      {
+        "name": "Two illustrated replies beside the live search panel",
+        "parts": [
+          "Paris postcard",
+          "Rome postcard",
+          "waiting and returned positions",
+          "search panel",
+          "JavaScript"
+        ],
+        "evidence": {
+          "separate box and results": "The right panel keeps a stationary search field above a single result slot.",
+          "arrival before write": "Paris pauses in the returned column while the Rome card is still in the result slot.",
+          "same reply blocked": "The same Paris card reaches the same position in the replay, where a stop mark and the unequal numbers explain the early return.",
+          "JavaScript": "The list remains visible while the counter and comparison are added around await."
+        }
+      },
+      {
+        "name": "Before and after screenshots",
+        "parts": [
+          "Rome screen",
+          "mismatched screen",
+          "fixed screen"
+        ],
+        "evidence": {
+          "separate box and results": "The screens can show Rome in the box and Paris in the list, but do not distinguish the return from the write."
+        }
+      }
+    ]
+  },
+  "symbols": {
+    "search panel": [
+      {
+        "kind": "rect",
+        "x": 1223,
+        "y": 76,
+        "w": 622,
+        "h": 790,
+        "radius": 44,
+        "fill": "#091F27"
+      },
+      {
+        "kind": "rect",
+        "x": 1223,
+        "y": 62,
+        "w": 622,
+        "h": 790,
+        "radius": 44,
+        "fill": "#F9F6EB"
+      },
+      {
+        "kind": "text",
+        "x": 1534,
+        "y": 155,
+        "size": 46,
+        "anchor": "middle",
+        "weight": 600,
+        "fill": "#315058",
+        "text": "Search box"
+      },
+      {
+        "kind": "rect",
+        "x": 1280,
+        "y": 187,
+        "w": 508,
+        "h": 116,
+        "radius": 56,
+        "fill": "#FFFFFF",
+        "stroke": "#91A8A7",
+        "sw": 3
+      },
+      {
+        "kind": "circle",
+        "x": 1341,
+        "y": 237,
+        "r": 23,
+        "fill": "none",
+        "stroke": "#375862",
+        "sw": 7
+      },
+      {
+        "kind": "path",
+        "d": "M1357 254 l21 21",
+        "stroke": "#375862",
+        "sw": 7
+      },
+      {
+        "kind": "text",
+        "x": 1534,
+        "y": 392,
+        "size": 46,
+        "anchor": "middle",
+        "weight": 600,
+        "fill": "#315058",
+        "text": "Results"
+      },
+      {
+        "kind": "rect",
+        "x": 1273,
+        "y": 432,
+        "w": 522,
+        "h": 366,
+        "radius": 32,
+        "fill": "#E8EBE4"
+      }
+    ],
+    "Paris input": [
+      {
+        "kind": "text",
+        "x": 0,
+        "y": 20,
+        "size": 62,
+        "anchor": "middle",
+        "weight": 600,
+        "text": "Paris",
+        "fill": "#132F35"
+      },
+      {
+        "kind": "path",
+        "d": "M82 -36 v65",
+        "stroke": "#287969",
+        "sw": 4
+      }
+    ],
+    "Rome input": [
+      {
+        "kind": "text",
+        "x": 0,
+        "y": 20,
+        "size": 62,
+        "anchor": "middle",
+        "weight": 600,
+        "text": "Rome",
+        "fill": "#132F35"
+      },
+      {
+        "kind": "path",
+        "d": "M95 -36 v65",
+        "stroke": "#287969",
+        "sw": 4
+      }
+    ],
+    "waiting dots": [
+      {
+        "kind": "circle",
+        "x": -50,
+        "r": 12,
+        "fill": "#758D8A"
+      },
+      {
+        "kind": "circle",
+        "r": 12,
+        "fill": "#758D8A"
+      },
+      {
+        "kind": "circle",
+        "x": 50,
+        "r": 12,
+        "fill": "#758D8A"
+      }
+    ],
+    "reply lanes": [
+      {
+        "kind": "path",
+        "d": "M79 181 H1142",
+        "stroke": "#3C5A60",
+        "sw": 3
+      },
+      {
+        "kind": "text",
+        "x": 309,
+        "y": 257,
+        "size": 45,
+        "fill": "#C0D9D6",
+        "anchor": "middle",
+        "text": "Waiting"
+      },
+      {
+        "kind": "text",
+        "x": 893,
+        "y": 257,
+        "size": 45,
+        "fill": "#C0D9D6",
+        "anchor": "middle",
+        "text": "Returned"
+      },
+      {
+        "kind": "rect",
+        "x": 78,
+        "y": 300,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#183A41",
+        "stroke": "#446468",
+        "sw": 3
+      },
+      {
+        "kind": "rect",
+        "x": 78,
+        "y": 528,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#183A41",
+        "stroke": "#446468",
+        "sw": 3
+      },
+      {
+        "kind": "rect",
+        "x": 662,
+        "y": 300,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#183A41",
+        "stroke": "#446468",
+        "sw": 3
+      },
+      {
+        "kind": "rect",
+        "x": 662,
+        "y": 528,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#183A41",
+        "stroke": "#446468",
+        "sw": 3
+      },
+      {
+        "kind": "path",
+        "d": "M564 384 H636 M614 362 L636 384 L614 406 M564 612 H636 M614 590 L636 612 L614 634",
+        "stroke": "#86ACA9",
+        "sw": 7
+      }
+    ],
+    "prediction": [
+      {
+        "kind": "text",
+        "x": 78,
+        "y": 125,
+        "font": "serif",
+        "size": 82,
+        "weight": 700,
+        "fill": "#F9F6EB",
+        "text": "Which city stays?"
+      }
+    ],
+    "Paris reply": [
+      {
+        "kind": "rect",
+        "x": -231,
+        "y": -84,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#FFB38C"
+      },
+      {
+        "kind": "circle",
+        "x": -174,
+        "r": 35,
+        "fill": "#502C2A"
+      },
+      {
+        "kind": "text",
+        "x": -174,
+        "y": 16,
+        "size": 45,
+        "weight": 700,
+        "anchor": "middle",
+        "fill": "#FFDFC3",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "x": -120,
+        "y": 22,
+        "size": 62,
+        "weight": 700,
+        "fill": "#502C2A",
+        "text": "Paris"
+      },
+      {
+        "kind": "circle",
+        "x": 171,
+        "y": -25,
+        "r": 36,
+        "fill": "#FFE0A3"
+      },
+      {
+        "kind": "path",
+        "d": "M78 60 H214 M65 70 H183 M89 -17 H114 M101 -26 H124 M173 9 H206",
+        "stroke": "#CB684B",
+        "sw": 5
+      },
+      {
+        "kind": "path",
+        "d": "M83 60 Q131 3 133 -51 H145 Q147 3 195 60 H172 Q138 2 106 60 Z",
+        "fill": "#633331"
+      },
+      {
+        "kind": "path",
+        "d": "M139 -68 V-51 M124 -12 h30 M106 27 h66 M129 -48 h20",
+        "stroke": "#633331",
+        "sw": 7
+      },
+      {
+        "kind": "path",
+        "d": "M139 -32 V-21 M139 1 l-7 15 h14 Z",
+        "fill": "#FFB38C",
+        "stroke": "#FFB38C",
+        "sw": 3
+      }
+    ],
+    "Rome reply": [
+      {
+        "kind": "rect",
+        "x": -231,
+        "y": -84,
+        "w": 462,
+        "h": 168,
+        "radius": 24,
+        "fill": "#86E2CA"
+      },
+      {
+        "kind": "circle",
+        "x": -174,
+        "r": 35,
+        "fill": "#103E3D"
+      },
+      {
+        "kind": "text",
+        "x": -174,
+        "y": 16,
+        "size": 45,
+        "weight": 700,
+        "anchor": "middle",
+        "fill": "#A6F3D9",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "x": -120,
+        "y": 22,
+        "size": 62,
+        "weight": 700,
+        "fill": "#103E3D",
+        "text": "Rome"
+      },
+      {
+        "kind": "circle",
+        "x": 182,
+        "y": -31,
+        "r": 32,
+        "fill": "#FFF1B1"
+      },
+      {
+        "kind": "path",
+        "d": "M80 60 H214 M104 70 H197 M91 -49 H123 M102 -59 H137",
+        "stroke": "#43A792",
+        "sw": 5
+      },
+      {
+        "kind": "path",
+        "d": "M85 58 V-27 L151 -48 V-32 L172 -30 V-13 L201 -7 V58 Z",
+        "fill": "#164A45"
+      },
+      {
+        "kind": "path",
+        "d": "M99 59 V35 Q99 17 99 35 M122 59 V30 Q122 12 122 30 M145 59 V26 Q145 8 145 26 M168 59 V30 Q168 12 168 30 M190 59 V34 Q190 16 190 34",
+        "stroke": "#86E2CA",
+        "sw": 12
+      },
+      {
+        "kind": "path",
+        "d": "M98 6 v-12 M121 1 v-13 M144 -4 v-13 M167 1 v-9 M190 6 v-4",
+        "stroke": "#86E2CA",
+        "sw": 10
+      },
+      {
+        "kind": "path",
+        "d": "M82 -26 L152 -49 M81 19 L149 5 L206 17",
+        "stroke": "#164A45",
+        "sw": 6
+      }
+    ],
+    "first write": [
+      {
+        "kind": "rect",
+        "x": -525,
+        "y": -58,
+        "w": 1050,
+        "h": 116,
+        "radius": 22,
+        "fill": "#08242D"
+      },
+      {
+        "kind": "text",
+        "x": -470,
+        "y": 18,
+        "size": 49,
+        "weight": 600,
+        "font": "mono",
+        "fill": "#86E2CA",
+        "text": "show(rows)"
+      },
+      {
+        "kind": "path",
+        "d": "M-113 0 H-28 M-48 -20 L-28 0 L-48 20",
+        "stroke": "#86E2CA",
+        "sw": 6
+      },
+      {
+        "kind": "text",
+        "x": 25,
+        "y": 17,
+        "size": 48,
+        "fill": "#FAF7ED",
+        "text": "Rome appears"
+      }
+    ],
+    "write explanation": [
+      {
+        "kind": "rect",
+        "x": -525,
+        "y": -58,
+        "w": 1050,
+        "h": 116,
+        "radius": 22,
+        "fill": "#08242D"
+      },
+      {
+        "kind": "text",
+        "x": -470,
+        "y": 18,
+        "size": 49,
+        "weight": 600,
+        "font": "mono",
+        "fill": "#FFB38C",
+        "text": "show(rows)"
+      },
+      {
+        "kind": "path",
+        "d": "M-113 0 H-28 M-48 -20 L-28 0 L-48 20",
+        "stroke": "#FFB38C",
+        "sw": 6
+      },
+      {
+        "kind": "text",
+        "x": 25,
+        "y": 17,
+        "size": 48,
+        "fill": "#FAF7ED",
+        "text": "Paris replaces Rome"
+      }
+    ],
+    "mismatch": [
+      {
+        "kind": "circle",
+        "x": -177,
+        "r": 24,
+        "fill": "#A03A28"
+      },
+      {
+        "kind": "path",
+        "d": "M-186 -9 l18 18 M-186 9 l18 -18",
+        "sw": 5,
+        "stroke": "#FFFFFF"
+      },
+      {
+        "kind": "text",
+        "x": -132,
+        "y": 15,
+        "size": 43,
+        "fill": "#8B3123",
+        "text": "Expected Rome"
+      }
+    ],
+    "code editor": [
+      {
+        "kind": "text",
+        "x": 78,
+        "y": 125,
+        "font": "serif",
+        "size": 79,
+        "weight": 700,
+        "fill": "#F9F6EB",
+        "text": "A race condition"
+      },
+      {
+        "kind": "rect",
+        "x": 76,
+        "y": 181,
+        "w": 1072,
+        "h": 669,
+        "radius": 32,
+        "fill": "#081F27"
+      },
+      {
+        "kind": "text",
+        "x": 120,
+        "y": 254,
+        "size": 42,
+        "weight": 600,
+        "fill": "#B0C9CE",
+        "text": "JavaScript"
+      },
+      {
+        "kind": "path",
+        "d": "M118 285 H1104",
+        "stroke": "#315058",
+        "sw": 3
+      },
+      {
+        "kind": "text",
+        "x": 120,
+        "y": 438,
+        "size": 46,
+        "weight": 500,
+        "font": "mono",
+        "text": "async function search(city) {",
+        "fill": "#F3F6F1"
+      },
+      {
+        "kind": "text",
+        "x": 177,
+        "y": 582,
+        "size": 46,
+        "weight": 500,
+        "font": "mono",
+        "text": "const rows = await lookup(city)",
+        "fill": "#F3F6F1"
+      },
+      {
+        "kind": "text",
+        "x": 120,
+        "y": 798,
+        "size": 46,
+        "weight": 500,
+        "font": "mono",
+        "text": "}",
+        "fill": "#F3F6F1"
+      }
+    ],
+    "show line": [
+      {
+        "kind": "text",
+        "x": -140,
+        "y": 16,
+        "size": 46,
+        "weight": 600,
+        "font": "mono",
+        "text": "show(rows)",
+        "fill": "#FFB38C"
+      }
+    ],
+    "counter": [
+      {
+        "kind": "text",
+        "x": 120,
+        "y": 366,
+        "size": 46,
+        "weight": 600,
+        "font": "mono",
+        "text": "let latest = 0",
+        "fill": "#FFDB88"
+      },
+      {
+        "kind": "text",
+        "x": 177,
+        "y": 510,
+        "size": 46,
+        "weight": 600,
+        "font": "mono",
+        "text": "const id = ++latest",
+        "fill": "#FFDB88"
+      }
+    ],
+    "guard": [
+      {
+        "kind": "rect",
+        "x": -448,
+        "y": -33,
+        "w": 896,
+        "h": 66,
+        "radius": 14,
+        "fill": "#12483F"
+      },
+      {
+        "kind": "text",
+        "x": -420,
+        "y": 16,
+        "size": 46,
+        "weight": 600,
+        "font": "mono",
+        "text": "if (id !== latest) return",
+        "fill": "#A0F6D6"
+      }
+    ],
+    "replay title": [
+      {
+        "kind": "text",
+        "x": 78,
+        "y": 125,
+        "font": "serif",
+        "size": 74,
+        "weight": 700,
+        "fill": "#F9F6EB",
+        "text": "Same replies"
+      },
+      {
+        "kind": "rect",
+        "x": 731,
+        "y": 60,
+        "w": 393,
+        "h": 87,
+        "radius": 22,
+        "fill": "#233F3E"
+      },
+      {
+        "kind": "text",
+        "x": 928,
+        "y": 119,
+        "size": 48,
+        "weight": 600,
+        "anchor": "middle",
+        "font": "mono",
+        "fill": "#FFDB88",
+        "text": "latest = 2"
+      }
+    ],
+    "matching numbers": [
+      {
+        "kind": "rect",
+        "x": -525,
+        "y": -58,
+        "w": 1050,
+        "h": 116,
+        "radius": 22,
+        "fill": "#08242D"
+      },
+      {
+        "kind": "text",
+        "x": -420,
+        "y": 18,
+        "size": 51,
+        "font": "mono",
+        "fill": "#86E2CA",
+        "text": "2 === 2"
+      },
+      {
+        "kind": "path",
+        "d": "M-98 0 H-14 M-34 -20 L-14 0 L-34 20",
+        "stroke": "#86E2CA",
+        "sw": 6
+      },
+      {
+        "kind": "text",
+        "x": 65,
+        "y": 18,
+        "size": 51,
+        "font": "mono",
+        "fill": "#FAF7ED",
+        "text": "show(rows)"
+      }
+    ],
+    "check numbers": [
+      {
+        "kind": "rect",
+        "x": -525,
+        "y": -58,
+        "w": 1050,
+        "h": 116,
+        "radius": 22,
+        "fill": "#08242D"
+      },
+      {
+        "kind": "text",
+        "x": 0,
+        "y": 17,
+        "size": 49,
+        "anchor": "middle",
+        "font": "mono",
+        "fill": "#E5EEE9",
+        "text": "if (id !== latest) return"
+      }
+    ],
+    "different numbers": [
+      {
+        "kind": "rect",
+        "x": -525,
+        "y": -58,
+        "w": 1050,
+        "h": 116,
+        "radius": 22,
+        "fill": "#08242D"
+      },
+      {
+        "kind": "text",
+        "x": -420,
+        "y": 18,
+        "size": 51,
+        "font": "mono",
+        "fill": "#FFB38C",
+        "text": "1 !== 2"
+      },
+      {
+        "kind": "path",
+        "d": "M-98 0 H-14 M-34 -20 L-14 0 L-34 20",
+        "stroke": "#FFB38C",
+        "sw": 6
+      },
+      {
+        "kind": "text",
+        "x": 65,
+        "y": 18,
+        "size": 51,
+        "font": "mono",
+        "fill": "#FAF7ED",
+        "text": "return"
+      }
+    ],
+    "stop marker": [
+      {
+        "kind": "path",
+        "d": "M0 -78 V78",
+        "stroke": "#FFB38C",
+        "sw": 9
+      },
+      {
+        "kind": "circle",
+        "r": 38,
+        "fill": "#FFB38C"
+      },
+      {
+        "kind": "path",
+        "d": "M-17 0 H17",
+        "stroke": "#502C2A",
+        "sw": 10
+      }
+    ],
+    "match": [
+      {
+        "kind": "circle",
+        "x": -149,
+        "r": 24,
+        "fill": "#186759"
+      },
+      {
+        "kind": "path",
+        "d": "M-160 -1 l8 9 l15 -17",
+        "sw": 6,
+        "stroke": "#FFFFFF"
+      },
+      {
+        "kind": "text",
+        "x": -105,
+        "y": 15,
+        "size": 43,
+        "fill": "#186759",
+        "text": "Rome stays"
+      }
+    ]
+  },
+  "slots": {
+    "page": [
+      0,
+      0
+    ],
+    "box": [
+      1547,
+      246
+    ],
+    "list": [
+      1534,
+      612
+    ],
+    "first request": [
+      309,
+      384
+    ],
+    "second request": [
+      309,
+      612
+    ],
+    "first reply": [
+      893,
+      384
+    ],
+    "second reply": [
+      893,
+      612
+    ],
+    "calculation": [
+      603,
+      801
+    ],
+    "outcome": [
+      1534,
+      750
+    ],
+    "write": [
+      317,
+      710
+    ],
+    "after await": [
+      597,
+      638
+    ],
+    "before list": [
+      1173,
+      384
+    ]
+  },
+  "scenes": [
+    {
+      "title": "The late reply and the wrong write",
+      "background": "#102E35",
+      "beats": [
+        {
+          "say": "You search for Paris. While it loads, you change your mind.",
+          "show": {
+            "search panel": "page",
+            "Paris input": "box",
+            "waiting dots": "list",
+            "prediction": "page",
+            "reply lanes": "page",
+            "Paris reply": "first request"
+          }
+        },
+        {
+          "say": "You type Rome. Now both searches are running.",
+          "hide": [
+            "Paris input"
+          ],
+          "show": {
+            "Rome input": "box",
+            "Rome reply": "second request"
+          }
+        },
+        {
+          "say": "Rome comes back first. Which city should stay on screen?",
+          "hide": [
+            "waiting dots"
+          ],
+          "move": {
+            "Rome reply": "list"
+          },
+          "show": {
+            "first write": "calculation"
+          }
+        },
+        {
+          "say": "A second later, Paris arrives. Look at the list. It's still Rome.",
+          "move": {
+            "Paris reply": "first reply"
+          },
+          "hide": [
+            "first write"
+          ]
+        },
+        {
+          "say": "In this example, Paris calls the same display function. That's when it replaces Rome.",
+          "hide": [
+            "Rome reply"
+          ],
+          "move": {
+            "Paris reply": "list"
+          },
+          "show": {
+            "write explanation": "calculation"
+          }
+        },
+        {
+          "say": "That function only changes the list. The search box still says Rome.",
+          "show": {
+            "mismatch": "outcome"
+          },
+          "focus": [
+            "Rome input"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Check the request number after await",
+      "background": "#102E35",
+      "beats": [
+        {
+          "say": "It's a race condition. Both searches wait separately, then write to the same list.",
+          "show": {
+            "search panel": "page",
+            "Rome input": "box",
+            "Paris reply": "list",
+            "mismatch": "outcome",
+            "code editor": "page",
+            "show line": "write"
+          },
+          "focus": [
+            "show line"
+          ]
+        },
+        {
+          "say": "Keep a counter outside the function. Give each search a number before it waits.",
+          "show": {
+            "counter": "page"
+          }
+        },
+        {
+          "say": "After the wait, return early if a newer search has started.",
+          "show": {
+            "guard": "after await"
+          },
+          "focus": [
+            "guard"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Same replies with a request check",
+      "background": "#102E35",
+      "beats": [
+        {
+          "say": "Run it again. Paris gets number one. Rome gets two, so two is the latest.",
+          "show": {
+            "search panel": "page",
+            "Rome input": "box",
+            "waiting dots": "list",
+            "replay title": "page",
+            "reply lanes": "page",
+            "Paris reply": "first request",
+            "Rome reply": "second request",
+            "check numbers": "calculation"
+          }
+        },
+        {
+          "say": "Rome answers first. Two matches two, so Rome gets through.",
+          "move": {
+            "Rome reply": "list"
+          },
+          "hide": [
+            "waiting dots",
+            "check numbers"
+          ],
+          "show": {
+            "matching numbers": "calculation"
+          }
+        },
+        {
+          "say": "Here comes Paris again. Can it still replace Rome?",
+          "move": {
+            "Paris reply": "first reply"
+          },
+          "hide": [
+            "matching numbers"
+          ],
+          "show": {
+            "check numbers": "calculation"
+          }
+        },
+        {
+          "say": "One doesn't match two. The Paris search returns before it can change the list.",
+          "hide": [
+            "check numbers"
+          ],
+          "show": {
+            "different numbers": "calculation",
+            "stop marker": "before list",
+            "match": "outcome"
+          }
+        },
+        {
+          "say": "When searches overlap, let only the newest search update the results.",
+          "focus": [
+            "Rome reply",
+            "Rome input"
+          ]
+        }
+      ]
+    }
+  ]
+}

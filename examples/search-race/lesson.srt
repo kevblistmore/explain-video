@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,933
+You search for Paris. While it loads, you change your mind.
+
+2
+00:00:03,933 --> 00:00:06,833
+You type Rome. Now both searches are running.
+
+3
+00:00:06,833 --> 00:00:10,500
+Rome comes back first. Which city should stay on screen?
+
+4
+00:00:10,500 --> 00:00:14,967
+A second later, Paris arrives. Look at the list. It's still Rome.
+
+5
+00:00:14,967 --> 00:00:20,433
+In this example, Paris calls the same display function. That's when it replaces Rome.
+
+6
+00:00:20,433 --> 00:00:24,900
+That function only changes the list. The search box still says Rome.
+
+7
+00:00:24,900 --> 00:00:29,767
+It's a race condition. Both searches wait separately, then write to the same list.
+
+8
+00:00:29,767 --> 00:00:34,433
+Keep a counter outside the function. Give each search a number before it waits.
+
+9
+00:00:34,433 --> 00:00:38,333
+After the wait, return early if a newer search has started.
+
+10
+00:00:38,333 --> 00:00:43,667
+Run it again. Paris gets number one. Rome gets two, so two is the latest.
+
+11
+00:00:43,667 --> 00:00:47,767
+Rome answers first. Two matches two, so Rome gets through.
+
+12
+00:00:47,767 --> 00:00:51,167
+Here comes Paris again. Can it still replace Rome?
+
+13
+00:00:51,167 --> 00:00:56,000
+One doesn't match two. The Paris search returns before it can change the list.
+
+14
+00:00:56,000 --> 00:01:00,600
+When searches overlap, let only the newest search update the results.

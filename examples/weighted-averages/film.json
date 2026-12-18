@@ -1,0 +1,665 @@
+{
+  "prompt": "Make me a short narrated video explaining why my average of two averages can be wrong.",
+  "title": "Four minutes or five?",
+  "concept": "Combining two group averages",
+  "misconception": "Averaging two daily wait times must give the average wait per customer.",
+  "mechanism": "A simple average gives each day half the weight. If one day has one customer and the other has three, the first customer counts as much as the other three combined.",
+  "rule": "For the overall average, weight each group's average by its size.",
+  "evidence": [
+    "Illustrative coffee shop. Each customer orders one cup. On Monday one person waits two minutes. On Tuesday three people wait six minutes each.",
+    "The simple average of the daily averages is (2 + 6) / 2 = 4 minutes. The average per customer is (2 + 6 + 6 + 6) / 4 = 20 / 4 = 5 minutes.",
+    "In the equal-size replay, the daily averages and total customer count stay fixed. With two customers per day, (2 + 2 + 6 + 6) / 4 = 16 / 4 = 4 minutes."
+  ],
+  "examples": {
+    "required": [
+      "unequal counts",
+      "different answers",
+      "equal-size replay"
+    ],
+    "candidates": [
+      {
+        "name": "Two days at a coffee shop",
+        "parts": [
+          "cups",
+          "wait times"
+        ],
+        "evidence": {
+          "unequal counts": "One order on Monday, three on Tuesday.",
+          "different answers": "Four minutes per equally weighted day, five minutes per customer.",
+          "equal-size replay": "Two orders per day give four minutes by either method."
+        }
+      },
+      {
+        "name": "Two classes taking a quiz",
+        "parts": [
+          "students",
+          "quiz papers",
+          "scores",
+          "class rosters"
+        ],
+        "evidence": {
+          "unequal counts": "Ten students average 60 points. Thirty students average 80.",
+          "different answers": "Equal class weights give 70 points. Forty students share 3000 points for 75 each.",
+          "equal-size replay": "With twenty students in each class the average is 70 points."
+        }
+      }
+    ]
+  },
+  "views": {
+    "required": [
+      "one mark per customer",
+      "visible weight",
+      "same daily averages"
+    ],
+    "candidates": [
+      {
+        "name": "Numbered cups above a split bar",
+        "parts": [
+          "numbered cups",
+          "weight bar",
+          "daily labels"
+        ],
+        "evidence": {
+          "one mark per customer": "Each numbered cup stands for one customer and their wait in minutes.",
+          "visible weight": "The bar and the cups change from two equal sides to one quarter and three quarters.",
+          "same daily averages": "The two labels keep their values as the second cup changes days."
+        }
+      },
+      {
+        "name": "Two points on a number line",
+        "parts": [
+          "number line",
+          "daily points",
+          "midpoint"
+        ],
+        "evidence": {
+          "same daily averages": "The two endpoints stay at 2 and 6 minutes."
+        }
+      }
+    ]
+  },
+  "symbols": {
+    "question": [
+      {
+        "kind": "text",
+        "text": "Average wait per customer?",
+        "size": 84,
+        "weight": 750,
+        "tracking": -2,
+        "anchor": "middle",
+        "y": 28,
+        "fill": "#FFF5DE"
+      }
+    ],
+    "bean": [
+      {
+        "kind": "path",
+        "d": "M-8 -34 C-38 -25 -33 23 -10 32 Q-21 9 -9 -5 Q1 -19 -8 -34 Z",
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "path",
+        "d": "M-1 -35 C33 -38 40 23 6 34 Q-1 36 -4 33 Q-13 13 -2 -2 Q9 -21 -1 -35 Z",
+        "fill": "#FFBC64"
+      }
+    ],
+    "ornament": [
+      {
+        "kind": "path",
+        "d": "M-790 0 H-690 M690 0 H790",
+        "stroke": "#527174",
+        "sw": 3
+      },
+      {
+        "kind": "use",
+        "name": "bean",
+        "x": -625,
+        "rotate": 32
+      },
+      {
+        "kind": "use",
+        "name": "bean",
+        "x": 625,
+        "rotate": -32
+      }
+    ],
+    "Monday": [
+      {
+        "kind": "text",
+        "text": "MONDAY",
+        "anchor": "middle",
+        "size": 43,
+        "weight": 720,
+        "tracking": 5,
+        "y": -26,
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "text",
+        "text": "2 min",
+        "anchor": "middle",
+        "size": 77,
+        "weight": 720,
+        "y": 60,
+        "fill": "#FFF5DE"
+      }
+    ],
+    "Tuesday": [
+      {
+        "kind": "text",
+        "text": "TUESDAY",
+        "anchor": "middle",
+        "size": 43,
+        "weight": 720,
+        "tracking": 5,
+        "y": -26,
+        "fill": "#75E1C8"
+      },
+      {
+        "kind": "text",
+        "text": "6 min",
+        "anchor": "middle",
+        "size": 77,
+        "weight": 720,
+        "y": 60,
+        "fill": "#FFF5DE"
+      }
+    ],
+    "paper cup": [
+      {
+        "kind": "rect",
+        "x": -86,
+        "y": 92,
+        "w": 172,
+        "h": 11,
+        "radius": 5,
+        "fill": "#061B1F"
+      },
+      {
+        "kind": "path",
+        "d": "M-72 -67 L-53 85 Q-52 95 -42 95 L42 95 Q52 95 53 85 L72 -67 Z",
+        "fill": "#FFF5DE"
+      },
+      {
+        "kind": "path",
+        "d": "M42 -67 L28 95 L42 95 Q52 95 53 85 L72 -67 Z",
+        "fill": "#E4D8BA"
+      },
+      {
+        "kind": "path",
+        "d": "M-71 -63 L71 -63 L69 -49 L-69 -49 Z",
+        "fill": "#D7C9AA"
+      }
+    ],
+    "two minutes": [
+      {
+        "kind": "use",
+        "name": "paper cup"
+      },
+      {
+        "kind": "path",
+        "d": "M-69 -73 L-61 -93 Q-59 -99 -53 -99 H53 Q59 -99 61 -93 L69 -73 Z",
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "rect",
+        "x": -82,
+        "y": -80,
+        "w": 164,
+        "h": 18,
+        "radius": 6,
+        "fill": "#EA973F"
+      },
+      {
+        "kind": "path",
+        "d": "M-73 -30 H73 L61 65 H-61 Z",
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "path",
+        "d": "M-70 -24 H70 M-59 58 H59",
+        "stroke": "#E69A43",
+        "sw": 4
+      },
+      {
+        "kind": "text",
+        "text": "2",
+        "size": 78,
+        "weight": 820,
+        "y": 44,
+        "anchor": "middle",
+        "fill": "#0C292D"
+      }
+    ],
+    "six minutes": [
+      {
+        "kind": "use",
+        "name": "paper cup"
+      },
+      {
+        "kind": "path",
+        "d": "M-70 -73 Q-63 -105 -27 -105 H27 Q63 -105 70 -73 Z",
+        "fill": "#75E1C8"
+      },
+      {
+        "kind": "rect",
+        "x": -82,
+        "y": -80,
+        "w": 164,
+        "h": 18,
+        "radius": 8,
+        "fill": "#41BFA9"
+      },
+      {
+        "kind": "path",
+        "d": "M-73 -30 H73 L61 65 H-61 Z",
+        "fill": "#75E1C8"
+      },
+      {
+        "kind": "path",
+        "d": "M-70 -24 H70 M-59 58 H59",
+        "stroke": "#49C5AF",
+        "sw": 4
+      },
+      {
+        "kind": "text",
+        "text": "6",
+        "size": 78,
+        "weight": 820,
+        "y": 44,
+        "anchor": "middle",
+        "fill": "#0C292D"
+      }
+    ],
+    "Monday customer": [
+      {
+        "kind": "use",
+        "name": "two minutes"
+      }
+    ],
+    "Tuesday first": [
+      {
+        "kind": "use",
+        "name": "six minutes"
+      }
+    ],
+    "Tuesday second": [
+      {
+        "kind": "use",
+        "name": "six minutes"
+      }
+    ],
+    "Tuesday third": [
+      {
+        "kind": "use",
+        "name": "six minutes"
+      }
+    ],
+    "Monday extra": [
+      {
+        "kind": "use",
+        "name": "two minutes"
+      }
+    ],
+    "half each": [
+      {
+        "kind": "rect",
+        "x": -800,
+        "y": -39,
+        "w": 790,
+        "h": 78,
+        "radius": 17,
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "rect",
+        "x": 10,
+        "y": -39,
+        "w": 790,
+        "h": 78,
+        "radius": 17,
+        "fill": "#75E1C8"
+      },
+      {
+        "kind": "text",
+        "text": "50%",
+        "anchor": "middle",
+        "x": -400,
+        "y": 18,
+        "size": 53,
+        "weight": 800,
+        "fill": "#0C292D"
+      },
+      {
+        "kind": "text",
+        "text": "50%",
+        "anchor": "middle",
+        "x": 400,
+        "y": 18,
+        "size": 53,
+        "weight": 800,
+        "fill": "#0C292D"
+      }
+    ],
+    "one and three": [
+      {
+        "kind": "rect",
+        "x": -800,
+        "y": -39,
+        "w": 390,
+        "h": 78,
+        "radius": 17,
+        "fill": "#FFBC64"
+      },
+      {
+        "kind": "rect",
+        "x": -390,
+        "y": -39,
+        "w": 1190,
+        "h": 78,
+        "radius": 17,
+        "fill": "#75E1C8"
+      },
+      {
+        "kind": "text",
+        "text": "25%",
+        "anchor": "middle",
+        "x": -600,
+        "y": 18,
+        "size": 53,
+        "weight": 800,
+        "fill": "#0C292D"
+      },
+      {
+        "kind": "text",
+        "text": "75%",
+        "anchor": "middle",
+        "x": 200,
+        "y": 18,
+        "size": 53,
+        "weight": 800,
+        "fill": "#0C292D"
+      }
+    ],
+    "daily average": [
+      {
+        "kind": "text",
+        "text": "(2 + 6) ÷ 2",
+        "size": 92,
+        "weight": 670,
+        "x": -67,
+        "y": 30,
+        "anchor": "end",
+        "fill": "#FFF5DE"
+      },
+      {
+        "kind": "text",
+        "text": "=",
+        "size": 84,
+        "weight": 600,
+        "y": 27,
+        "anchor": "middle",
+        "fill": "#97B8B9"
+      },
+      {
+        "kind": "text",
+        "text": "4 min?",
+        "size": 102,
+        "weight": 810,
+        "x": 73,
+        "y": 34,
+        "anchor": "start",
+        "fill": "#FFCC83"
+      }
+    ],
+    "four waits": [
+      {
+        "kind": "text",
+        "text": "(2 + 6 + 6 + 6) ÷ 4",
+        "size": 84,
+        "weight": 670,
+        "x": -62,
+        "y": 28,
+        "anchor": "end",
+        "fill": "#FFF5DE"
+      }
+    ],
+    "five minutes": [
+      {
+        "kind": "text",
+        "text": "=",
+        "size": 84,
+        "weight": 600,
+        "y": 27,
+        "anchor": "middle",
+        "fill": "#97B8B9"
+      },
+      {
+        "kind": "text",
+        "text": "5 min",
+        "size": 102,
+        "weight": 810,
+        "x": 73,
+        "y": 34,
+        "anchor": "start",
+        "fill": "#75E1C8"
+      }
+    ],
+    "equal waits": [
+      {
+        "kind": "text",
+        "text": "(2 + 2 + 6 + 6) ÷ 4",
+        "size": 84,
+        "weight": 670,
+        "x": -62,
+        "y": 28,
+        "anchor": "end",
+        "fill": "#FFF5DE"
+      },
+      {
+        "kind": "text",
+        "text": "=",
+        "size": 84,
+        "weight": 600,
+        "y": 27,
+        "anchor": "middle",
+        "fill": "#97B8B9"
+      },
+      {
+        "kind": "text",
+        "text": "4 min",
+        "size": 102,
+        "weight": 810,
+        "x": 73,
+        "y": 34,
+        "anchor": "start",
+        "fill": "#75E1C8"
+      }
+    ]
+  },
+  "slots": {
+    "heading": [
+      960,
+      94
+    ],
+    "opening label": [
+      960,
+      334
+    ],
+    "opening cup": [
+      960,
+      552
+    ],
+    "Monday half": [
+      560,
+      244
+    ],
+    "Tuesday half": [
+      1360,
+      244
+    ],
+    "Monday quarter": [
+      360,
+      244
+    ],
+    "Tuesday three quarters": [
+      1160,
+      244
+    ],
+    "Monday solo": [
+      560,
+      446
+    ],
+    "Tuesday left": [
+      1120,
+      446
+    ],
+    "Tuesday middle": [
+      1360,
+      446
+    ],
+    "Tuesday right": [
+      1600,
+      446
+    ],
+    "person one": [
+      360,
+      446
+    ],
+    "person two": [
+      760,
+      446
+    ],
+    "person three": [
+      1160,
+      446
+    ],
+    "person four": [
+      1560,
+      446
+    ],
+    "weight": [
+      960,
+      635
+    ],
+    "two days": [
+      1040,
+      808
+    ],
+    "four people": [
+      1150,
+      808
+    ]
+  },
+  "scenes": [
+    {
+      "title": "Whose average is it?",
+      "background": "#0C292D",
+      "beats": [
+        {
+          "say": "At this coffee shop, Monday's only customer waited two minutes.",
+          "show": {
+            "question": "heading",
+            "ornament": "heading",
+            "Monday": "opening label",
+            "Monday customer": "opening cup"
+          }
+        },
+        {
+          "say": "On Tuesday, three customers waited six minutes each.",
+          "move": {
+            "Monday": "Monday half",
+            "Monday customer": "Monday solo"
+          },
+          "show": {
+            "Tuesday": "Tuesday half",
+            "Tuesday first": "Tuesday left",
+            "Tuesday second": "Tuesday middle",
+            "Tuesday third": "Tuesday right"
+          }
+        },
+        {
+          "say": "Averaging those two days gives four minutes. Is that the average per customer?",
+          "show": {
+            "daily average": "two days"
+          }
+        },
+        {
+          "say": "That gives one person on Monday as much weight as three on Tuesday.",
+          "show": {
+            "half each": "weight"
+          },
+          "focus": [
+            "Monday customer"
+          ]
+        },
+        {
+          "say": "Give each customer the same share instead.",
+          "hide": [
+            "daily average",
+            "half each"
+          ],
+          "move": {
+            "Monday": "Monday quarter",
+            "Tuesday": "Tuesday three quarters",
+            "Monday customer": "person one",
+            "Tuesday first": "person two",
+            "Tuesday second": "person three",
+            "Tuesday third": "person four"
+          }
+        },
+        {
+          "say": "Monday now counts for one quarter, and Tuesday for three quarters.",
+          "show": {
+            "one and three": "weight",
+            "four waits": "four people"
+          }
+        },
+        {
+          "say": "Twenty minutes divided by four customers gives five minutes on average.",
+          "show": {
+            "five minutes": "four people"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Same waits, equal groups",
+      "background": "#0C292D",
+      "beats": [
+        {
+          "say": "What if two people came each day, with the same daily averages?",
+          "show": {
+            "question": "heading",
+            "ornament": "heading",
+            "Monday": "Monday half",
+            "Tuesday": "Tuesday half",
+            "Monday customer": "person one",
+            "Monday extra": "person two",
+            "Tuesday second": "person three",
+            "Tuesday third": "person four"
+          },
+          "focus": [
+            "Monday extra"
+          ]
+        },
+        {
+          "say": "Now each day really is half the customers. Four minutes works.",
+          "show": {
+            "half each": "weight",
+            "equal waits": "four people"
+          }
+        },
+        {
+          "say": "For the overall average, weight each group's average by its size.",
+          "focus": [
+            "Monday customer",
+            "Monday extra",
+            "Tuesday second",
+            "Tuesday third"
+          ]
+        }
+      ]
+    }
+  ]
+}
