@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:03,000
+Three fruits in a row. Which one comes out?
+
+2
+00:00:03,000 --> 00:00:04,533
+Let's try pop.
+
+3
+00:00:04,533 --> 00:00:07,167
+Out come the cherries, right off the end.
+
+4
+00:00:07,167 --> 00:00:09,667
+Now, start with the same three fruits.
+
+5
+00:00:09,667 --> 00:00:12,500
+This time, shift takes the pear from the front.
+
+6
+00:00:12,500 --> 00:00:16,067
+Pop takes the last item. Shift takes the first.

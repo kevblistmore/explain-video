@@ -13,6 +13,7 @@ import tempfile
 import wave
 
 from compile_film import compile_film
+from doctor import DEFAULT_VOICE, VOICES
 from review_movie import review
 from skill_bundle import save_replay_bundle
 
@@ -41,7 +42,7 @@ def read_json(path):
 def check_timing(plan, timing, audio):
     if timing.get("version") != 1 or timing.get("fps") != 30:
         raise ValueError("Expected version 1 replay data at 30 fps")
-    if timing.get("voice") not in ("mac", "elevenlabs", "off") or (
+    if timing.get("voice") not in VOICES or (
             (timing["voice"] == "off") != (audio is None) or
             (audio is None) != (timing.get("audio_sha256") is None)):
         raise ValueError("Replay voice does not match the saved narration")
@@ -75,6 +76,7 @@ def motion_cues(film):
 
 def render(folder, replay, voice, voice_name):
     import render_remotion as renderer
+    from render_tutorial import voice_name_for
     renderer._ensure_remotion_installed()
     prefix = folder / "lesson"
     plan_file = prefix.with_suffix(".visual-plan.json")
@@ -94,8 +96,10 @@ def render(folder, replay, voice, voice_name):
             check_timing(plan, timing, audio)
             rows = timing["timing"]
         else:
+            voice_name = voice_name_for(voice, voice_name)
+            voice_id = voice_name if voice == "elevenlabs" else renderer.ELEVENLABS_DEFAULT_VOICE_ID
             track, rows = renderer._synthesize_audio_plan(
-                plan["scenes"], voice, voice_name, renderer.ELEVENLABS_DEFAULT_VOICE_ID,
+                plan["scenes"], voice, voice_name, voice_id,
                 renderer.ELEVENLABS_DEFAULT_MODEL, 30, tmp)
             if track:
                 track.replace(audio)
@@ -105,7 +109,7 @@ def render(folder, replay, voice, voice_name):
                 raise ValueError("No usable narration. Check the local voice or choose --voice off for captions.")
         props = renderer._build_remotion_props(plan, rows, [s["duration_s"] for s in plan["scenes"]], 30)
         if not replay:
-            timing = dict(version=1, fps=30, voice=voice, voice_name=voice_name if voice == "mac" else None,
+            timing = dict(version=1, fps=30, voice=voice, voice_name=voice_name,
                           film_sha256=digest(folder / "film.json"), plan_sha256=digest(plan_file),
                           audio_sha256=digest(audio) if audio else None,
                           timing=[dict(frames=s["durationInFrames"], beatStartFrames=s["beatStartFrames"])
@@ -135,8 +139,8 @@ def main(argv=None):
     source.add_argument("film", nargs="?", type=Path)
     source.add_argument("--replay", type=Path, help="Folder from an earlier build, including film.json and replay.json")
     parser.add_argument("--out", type=Path, required=True, help="A new output directory")
-    parser.add_argument("--voice", choices=["mac", "elevenlabs", "off"])
-    parser.add_argument("--voice-name")
+    parser.add_argument("--voice", choices=VOICES, help="Defaults to local Kokoro. Cloud voices require an explicit choice.")
+    parser.add_argument("--voice-name", help="Kokoro, OpenAI or macOS voice name, or ElevenLabs voice ID")
     parser.add_argument("--check", action="store_true", help="Compile and validate only")
     args = parser.parse_args(argv)
     if args.replay and (args.voice or args.voice_name or args.check):
@@ -155,7 +159,7 @@ def main(argv=None):
             write_json(folder / "film.json", document)
             compile_film(document, folder / "lesson")
             if not args.check:
-                report = render(folder, replay, args.voice or "mac", args.voice_name or "Samantha")
+                report = render(folder, replay, args.voice or DEFAULT_VOICE, args.voice_name)
             folder.rename(out)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError,
             subprocess.CalledProcessError, wave.Error, EOFError) as error:

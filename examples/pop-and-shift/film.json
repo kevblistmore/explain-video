@@ -1,0 +1,508 @@
+{
+  "prompt": "In JavaScript, how do pop() and shift() change the same array? Show me which fruit each returns and which ones stay.",
+  "title": "Which fruit comes out?",
+  "concept": "JavaScript array methods pop and shift",
+  "misconception": "Removing one item from an array might always take the first item.",
+  "mechanism": "On the same starting array, pop removes and returns the last item while shift removes and returns the first. The other two items stay in order.",
+  "rule": "Pop takes the last item. Shift takes the first.",
+  "evidence": [
+    "Illustrative example tested in Node.js. For each call, fruit starts as ['pear', 'lemon', 'cherries'].",
+    "fruit.pop() returned 'cherries', leaving ['pear', 'lemon'].",
+    "fruit.shift() returned 'pear', leaving ['lemon', 'cherries']."
+  ],
+  "examples": {
+    "required": [
+      "both ends",
+      "same order"
+    ],
+    "candidates": [
+      {
+        "name": "Fruit",
+        "parts": [
+          "pear",
+          "lemon",
+          "cherries"
+        ],
+        "evidence": {
+          "both ends": "Pear first and cherries last",
+          "same order": "Lemon stays between the two ends at the start of both calls."
+        }
+      },
+      {
+        "name": "Identical coins",
+        "parts": [
+          "coin"
+        ],
+        "evidence": {
+          "same order": "Three copies in each run."
+        }
+      }
+    ]
+  },
+  "views": {
+    "required": [
+      "returned value",
+      "remaining array"
+    ],
+    "candidates": [
+      {
+        "name": "Fruit inside array brackets",
+        "parts": [
+          "brackets",
+          "fruit",
+          "return label"
+        ],
+        "evidence": {
+          "returned value": "A fruit moves outside the brackets.",
+          "remaining array": "Two fruits stay inside."
+        }
+      },
+      {
+        "name": "Console output",
+        "parts": [
+          "code",
+          "return text"
+        ],
+        "evidence": {
+          "returned value": "A printed fruit name."
+        }
+      }
+    ]
+  },
+  "symbols": {
+    "heading": [
+      {
+        "kind": "text",
+        "text": "JAVASCRIPT    /    ARRAYS",
+        "anchor": "middle",
+        "size": 31,
+        "weight": 700,
+        "tracking": 5,
+        "fill": "#536F64"
+      },
+      {
+        "kind": "path",
+        "d": "M-364 -11 H-297 M297 -11 H364",
+        "stroke": "#97AD97",
+        "sw": 3
+      }
+    ],
+    "question": [
+      {
+        "kind": "text",
+        "text": "Which fruit comes out?",
+        "anchor": "middle",
+        "weight": 700,
+        "size": 94,
+        "fill": "#183D36"
+      }
+    ],
+    "pop": [
+      {
+        "kind": "text",
+        "text": "fruit.pop()",
+        "anchor": "middle",
+        "weight": 700,
+        "size": 92,
+        "font": "mono",
+        "fill": "#183D36"
+      }
+    ],
+    "shift": [
+      {
+        "kind": "text",
+        "text": "fruit.shift()",
+        "anchor": "middle",
+        "weight": 700,
+        "size": 92,
+        "font": "mono",
+        "fill": "#183D36"
+      }
+    ],
+    "return": [
+      {
+        "kind": "rect",
+        "x": -135,
+        "y": -41,
+        "w": 270,
+        "h": 82,
+        "radius": 41,
+        "fill": "#193D36"
+      },
+      {
+        "kind": "text",
+        "text": "returned",
+        "anchor": "middle",
+        "size": 44,
+        "weight": 600,
+        "y": 15,
+        "fill": "#FFF8E9"
+      }
+    ],
+    "left": [
+      {
+        "kind": "path",
+        "d": "M42 -161 H-8 V161 H42",
+        "sw": 18,
+        "stroke": "#183D36"
+      }
+    ],
+    "right": [
+      {
+        "kind": "path",
+        "d": "M-42 -161 H8 V161 H-42",
+        "sw": 18,
+        "stroke": "#183D36"
+      }
+    ],
+    "shadow": [
+      {
+        "kind": "path",
+        "d": "M-108 117 C-108 94 108 94 108 117 C108 140 -108 140 -108 117Z",
+        "fill": "#E7DABC"
+      }
+    ],
+    "pear": [
+      {
+        "kind": "use",
+        "name": "shadow"
+      },
+      {
+        "kind": "path",
+        "d": "M0 -80 Q-5 -114 19 -140",
+        "stroke": "#603E27",
+        "sw": 12
+      },
+      {
+        "kind": "path",
+        "d": "M2 -108 Q-18 -161 -83 -142 Q-60 -87 2 -108Z",
+        "fill": "#30674C"
+      },
+      {
+        "kind": "path",
+        "d": "M-70 -138 L-6 -111",
+        "stroke": "#88A64B",
+        "sw": 4
+      },
+      {
+        "kind": "path",
+        "d": "M0 -86 C51 -88 40 -35 77 5 C130 75 72 120 1 116 C-90 125 -119 60 -78 9 C-42 -33 -53 -87 0 -86Z",
+        "fill": "#9DBB41",
+        "stroke": "#527635",
+        "sw": 5
+      },
+      {
+        "kind": "path",
+        "d": "M18 -79 C38 -43 14 -24 50 24 C86 77 18 119 -58 98 C11 143 126 99 85 23 C41 -20 54 -71 18 -79Z",
+        "fill": "#7CA03B"
+      },
+      {
+        "kind": "path",
+        "d": "M-57 47 Q-58 33 -42 13 M-31 -16 L-26 -35",
+        "stroke": "#E0EA89",
+        "sw": 14
+      },
+      {
+        "kind": "circle",
+        "x": 21,
+        "y": 59,
+        "r": 4,
+        "fill": "#647F28"
+      },
+      {
+        "kind": "circle",
+        "x": 3,
+        "y": 72,
+        "r": 3,
+        "fill": "#647F28"
+      },
+      {
+        "kind": "circle",
+        "x": 19,
+        "y": 80,
+        "r": 3,
+        "fill": "#647F28"
+      }
+    ],
+    "lemon": [
+      {
+        "kind": "use",
+        "name": "shadow"
+      },
+      {
+        "kind": "path",
+        "d": "M43 -57 Q14 -143 -73 -114 Q-43 -33 43 -57Z",
+        "fill": "#266A4A"
+      },
+      {
+        "kind": "path",
+        "d": "M-50 -103 L39 -58",
+        "sw": 5,
+        "stroke": "#8DB466"
+      },
+      {
+        "kind": "path",
+        "d": "M39 -47 Q61 -90 89 -95",
+        "stroke": "#375E33",
+        "sw": 10
+      },
+      {
+        "kind": "path",
+        "d": "M-105 46 C-102 -38 -46 -78 49 -61 Q69 -56 88 -62 Q119 -69 110 -34 C108 45 61 105 -36 96 Q-65 91 -87 94 Q-120 99 -111 71Z",
+        "fill": "#FFDA41",
+        "stroke": "#D38B1C",
+        "sw": 5
+      },
+      {
+        "kind": "path",
+        "d": "M103 -41 C76 67 -18 70 -100 75 Q-108 91 -84 86 C30 105 106 64 103 -41Z",
+        "fill": "#F6B322"
+      },
+      {
+        "kind": "path",
+        "d": "M-66 6 Q-47 -29 -6 -31",
+        "sw": 14,
+        "stroke": "#FFF3A0"
+      },
+      {
+        "kind": "circle",
+        "x": 51,
+        "y": 25,
+        "r": 4,
+        "fill": "#DB9723"
+      },
+      {
+        "kind": "circle",
+        "x": 28,
+        "y": 41,
+        "r": 3,
+        "fill": "#DB9723"
+      },
+      {
+        "kind": "circle",
+        "x": 53,
+        "y": 45,
+        "r": 3,
+        "fill": "#DB9723"
+      }
+    ],
+    "berry": [
+      {
+        "kind": "path",
+        "d": "M0 -45 C45 -65 72 -23 55 20 C39 63 -31 71 -54 19 C-75 -29 -38 -64 0 -45Z",
+        "fill": "#DC3C4C",
+        "stroke": "#9C263D",
+        "sw": 5
+      },
+      {
+        "kind": "path",
+        "d": "M-44 25 Q33 53 52 -14 C69 40 -10 86 -44 25Z",
+        "fill": "#B62842"
+      },
+      {
+        "kind": "path",
+        "d": "M-34 -6 Q-33 -21 -18 -23",
+        "sw": 11,
+        "stroke": "#FFA8A0"
+      }
+    ],
+    "cherries": [
+      {
+        "kind": "use",
+        "name": "shadow"
+      },
+      {
+        "kind": "path",
+        "d": "M-46 16 Q14 -28 26 -125 Q68 -74 59 6",
+        "stroke": "#42653A",
+        "sw": 10
+      },
+      {
+        "kind": "path",
+        "d": "M24 -112 Q-44 -166 -104 -67 Q-24 -48 24 -112Z",
+        "fill": "#317453"
+      },
+      {
+        "kind": "path",
+        "d": "M-81 -76 Q-33 -106 19 -109",
+        "stroke": "#91B964",
+        "sw": 4
+      },
+      {
+        "kind": "use",
+        "name": "berry",
+        "x": 59,
+        "y": 48,
+        "rotate": -10
+      },
+      {
+        "kind": "use",
+        "name": "berry",
+        "x": -50,
+        "y": 62,
+        "rotate": 12
+      }
+    ],
+    "last": [
+      {
+        "kind": "text",
+        "text": "pop()  →  last",
+        "font": "mono",
+        "size": 52,
+        "anchor": "middle",
+        "fill": "#A62441"
+      }
+    ],
+    "first": [
+      {
+        "kind": "text",
+        "text": "shift()  →  first",
+        "font": "mono",
+        "size": 52,
+        "anchor": "middle",
+        "fill": "#266348"
+      }
+    ]
+  },
+  "slots": {
+    "top": [
+      960,
+      100
+    ],
+    "code": [
+      960,
+      255
+    ],
+    "a": [
+      600,
+      515
+    ],
+    "b": [
+      960,
+      515
+    ],
+    "c": [
+      1320,
+      515
+    ],
+    "begin": [
+      395,
+      515
+    ],
+    "end": [
+      1525,
+      515
+    ],
+    "after pop": [
+      1165,
+      515
+    ],
+    "after shift": [
+      755,
+      515
+    ],
+    "out left": [
+      276,
+      515
+    ],
+    "out right": [
+      1644,
+      515
+    ],
+    "badge left": [
+      276,
+      718
+    ],
+    "badge right": [
+      1644,
+      718
+    ],
+    "last label": [
+      1320,
+      834
+    ],
+    "first label": [
+      600,
+      834
+    ]
+  },
+  "scenes": [
+    {
+      "title": "Two ends of one array",
+      "background": "#FFF7E6",
+      "beats": [
+        {
+          "say": "Three fruits in a row. Which one comes out?",
+          "show": {
+            "heading": "top",
+            "question": "code",
+            "left": "begin",
+            "right": "end",
+            "pear": "a",
+            "lemon": "b",
+            "cherries": "c"
+          }
+        },
+        {
+          "say": "Let's try pop.",
+          "hide": [
+            "question"
+          ],
+          "show": {
+            "pop": "code"
+          }
+        },
+        {
+          "say": "Out come the cherries, right off the end.",
+          "move": {
+            "cherries": "out right",
+            "right": "after pop"
+          },
+          "show": {
+            "return": "badge right"
+          }
+        },
+        {
+          "say": "Now, start with the same three fruits.",
+          "move": {
+            "cherries": "c",
+            "right": "end"
+          },
+          "hide": [
+            "return",
+            "pop"
+          ],
+          "show": {
+            "shift": "code"
+          }
+        },
+        {
+          "say": "This time, shift takes the pear from the front.",
+          "move": {
+            "pear": "out left",
+            "left": "after shift"
+          },
+          "show": {
+            "return": "badge left"
+          }
+        },
+        {
+          "say": "Pop takes the last item. Shift takes the first.",
+          "hide": [
+            "return",
+            "shift"
+          ],
+          "move": {
+            "pear": "a",
+            "left": "begin"
+          },
+          "show": {
+            "first": "first label",
+            "last": "last label",
+            "question": "code"
+          }
+        }
+      ]
+    }
+  ]
+}

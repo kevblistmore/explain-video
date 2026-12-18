@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the local explain-video runtime and optionally install its renderer."""
+"""Check the runtime and optionally install the renderer and local voice files."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -22,6 +23,13 @@ REPO = SKILL.parent.parent
 RUNTIME = SKILL / "runtime"
 PACKAGED = RUNTIME.is_dir()
 RENDERER_FILES = ("package.json", "package-lock.json", "tsconfig.json")
+KOKORO_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1"
+KOKORO_FILES = {
+    "kokoro-v1.0.onnx": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+    "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+}
+DEFAULT_VOICE = "kokoro"
+VOICES = ("kokoro", "openai", "elevenlabs", "mac", "off")
 
 
 def setup_command() -> str:
@@ -48,6 +56,43 @@ def _cache_root() -> Path:
     if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
         return Path(os.environ["LOCALAPPDATA"])
     return Path.home() / ".cache"
+
+
+def _matches(path: Path, expected: str) -> bool:
+    if not path.is_file():
+        return False
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest() == expected
+
+
+def kokoro_files(*, setup=False) -> tuple[Path, Path]:
+    """Only explicit setup downloads weights. Never send lesson text or credentials."""
+    cache = (_cache_root() / "explain-video" / "kokoro").resolve()
+    if cache.is_relative_to(SKILL):
+        raise ValueError("Set XDG_CACHE_HOME to a writable directory outside the installed skill.")
+    for name, expected in KOKORO_FILES.items():
+        path = cache / name
+        if _matches(path, expected):
+            continue
+        if not setup:
+            raise ValueError(f"Kokoro file missing or corrupt: {path}. Run {setup_command()}.")
+        import ssl
+        import certifi
+        cache.mkdir(parents=True, exist_ok=True)
+        print(f"Downloading {name} into {cache}", file=sys.stderr)
+        with tempfile.TemporaryDirectory(dir=cache) as scratch:
+            temp = Path(scratch) / name
+            context = ssl.create_default_context(cafile=certifi.where())
+            with urllib.request.urlopen(f"{KOKORO_RELEASE}/{name}", timeout=120, context=context) as src:
+                with temp.open("wb") as out:
+                    shutil.copyfileobj(src, out, 1024 * 1024)
+            if not _matches(temp, expected):
+                raise ValueError(f"Kokoro checksum failed for {name}. The download was discarded.")
+            temp.replace(path)
+    return tuple(cache / name for name in KOKORO_FILES)
 
 
 def remotion_working_dir() -> Path:
@@ -121,8 +166,8 @@ def _install(project: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--setup", action="store_true", help="Install locked npm dependencies and ensure Chromium.")
-    parser.add_argument("--voice", choices=["off", "auto", "mac", "elevenlabs"], default="off")
+    parser.add_argument("--setup", action="store_true", help="Install renderer, Chromium and selected voice assets.")
+    parser.add_argument("--voice", choices=(*VOICES, "auto"), default=DEFAULT_VOICE)
     args = parser.parse_args()
     sys.dont_write_bytecode = True
 
@@ -130,9 +175,23 @@ def main() -> int:
     if sys.version_info < (3, 10):
         errors.append("Install Python 3.10 or newer and run this script with that interpreter.")
     pillow = importlib.util.find_spec("PIL") is not None
+    install = shlex.join([sys.executable, "-m", "pip", "install", "-r", str(SKILL / "requirements.txt")])
     if not pillow:
-        install = shlex.join([sys.executable, "-m", "pip", "install", "-r", str(SKILL / "requirements.txt")])
         errors.append(f"Pillow is missing. Use a Python virtual environment and run {install}.")
+    if args.voice in ("kokoro", "auto"):
+        try:
+            import certifi
+            from kokoro_onnx import Kokoro
+            kokoro_files(setup=args.setup)
+        except ImportError as error:
+            errors.append(f"{error}. Run {install}.")
+        except (OSError, ValueError, RuntimeError) as error:
+            errors.append(str(error))
+    if args.voice == "openai":
+        if importlib.util.find_spec("websocket") is None:
+            errors.append(f"Missing websocket-client. Run {install}.")
+        if not os.environ.get("OPENAI_API_KEY"):
+            errors.append("Set OPENAI_API_KEY in the process environment for OpenAI narration.")
     missing = [command for command in ("node", "npm", "npx") if not shutil.which(command)]
     if missing:
         errors.append(f"Install Node.js with npm and add it to PATH. Missing: {', '.join(missing)}.")

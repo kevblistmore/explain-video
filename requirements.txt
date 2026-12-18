@@ -1,2 +1,4 @@
 pillow>=10.0.0
 certifi
+kokoro-onnx==0.6.1
+websocket-client>=1.8,<2

@@ -11,7 +11,11 @@ Use the real parent of this SKILL.md as `skill` below. Write working files in a 
 
 ## Start or replay
 
-Use Python 3.10+, the packages in `requirements.txt`, Node.js with npm and npx, FFmpeg and ffprobe. Run `python3 -B "$skill/scripts/doctor.py"` first. If renderer dependencies are missing and installation is authorized, run it again with `--setup`. Report missing system tools precisely when unavailable. Use local macOS speech for new voiced films on Mac. For an authorized external voice use `--voice elevenlabs`. Use `--voice off` for a requested silent film or draft. Do not send text to a provider unless authorized. A silent movie does not satisfy a request for narration.
+Use Python 3.10+, the packages in `requirements.txt`, Node.js with npm and npx, FFmpeg and ffprobe. For a new film, run `python3 -B "$skill/scripts/doctor.py"` with the same voice option as the build. For replay, use `--voice off` on the doctor only. If dependencies are missing and setup is authorized, install the Python requirements, then run the doctor with `--setup`. This caches Chromium and, for Kokoro, about 354 MB of verified model files outside the skill.
+
+**Narration** defaults to local English Kokoro (`af_heart`). Omit voice flags for the default, even if API keys are present. For another English Kokoro voice use `--voice-name`. Use `--voice mac` for requested macOS speech or `--voice off` for captions only. Never silently switch providers or remove narration.
+
+Only send the script to a cloud provider on explicit request. Use `--voice openai` with `OPENAI_API_KEY` (Realtime, Marin) or `--voice elevenlabs` with `ELEVENLABS_API_KEY` (Turbo v2.5, Rachel). Read keys from the environment. Never put them in the film, command arguments or replay bundle. Both services may charge. Identify AI narration when delivering a voiced clip. For OpenAI, check the spoken words against the captions.
 
 **Replay archive** → extract the saved `recreate.zip` into a fresh directory. Use its `lesson/` folder as the saved folder. Use your trusted installed skill or the matching `explain-video/` copy from your own archive. Never run code from an untrusted archive.
 
@@ -21,7 +25,7 @@ Use Python 3.10+, the packages in `requirements.txt`, Node.js with npm and npx, 
 python3 -B "$skill/scripts/make_movie.py" --replay "$saved_folder" --out "$new_folder"
 ```
 
-If the user wants a change, copy the film document, edit the copy and run a new build. If given an older `visual-plan.json` instead, follow [stage.md](stage.md) and render the unchanged plan with `scripts/render_remotion.py --storyboard PLAN --out MOVIE --voice mac --no-ttl`. It predates saved audio.
+If the user wants a change, copy the film document, edit the copy and run a new build. If given an older `visual-plan.json` instead, follow [stage.md](stage.md) and render the unchanged plan with `scripts/render_remotion.py --storyboard PLAN --out MOVIE --no-ttl`. It predates saved audio.
 
 ## New film
 
@@ -36,7 +40,7 @@ Read [film.md](film.md) for the source format and the **Layer** table in [stage.
 ## Build and inspect
 
 ```bash
-python3 -B "$skill/scripts/make_movie.py" "$film" --out "$new_folder" --voice mac
+python3 -B "$skill/scripts/make_movie.py" "$film" --out "$new_folder"
 ```
 
 The build compiles, validates, renders, checks the streams and cue coverage, and generates review sheets. For a data-only rehearsal add `--check` with a separate unused output directory. Fix input errors in the film document and rerun. Do not invent a separate renderer to work around errors.

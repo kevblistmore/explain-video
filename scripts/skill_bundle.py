@@ -11,7 +11,7 @@ SKILL_FILES = (
     "SKILL.md", "film.md", "stage.md", "studio.py", "requirements.txt",
     "agents/openai.yaml", "scripts/skill_bundle.py", "scripts/compile_film.py", "scripts/make_movie.py",
     "scripts/review_movie.py", "scripts/doctor.py", "scripts/render_remotion.py",
-    "scripts/render_tutorial.py", "scripts/validate_lesson.py",
+    "scripts/render_tutorial.py", "scripts/validate_lesson.py", "scripts/narration.py",
 )
 RENDERER_FILES = ("package.json", "package-lock.json", "tsconfig.json")
 
@@ -55,7 +55,7 @@ For a command-line replay, in the extracted directory use Python 3.10+ with
 Pillow and certifi, Node.js with npm and npx, and FFmpeg with ffprobe on PATH.
 On a new machine the first setup downloads packages and headless Chromium.
 
-python3 -B explain-video/scripts/doctor.py --setup
+python3 -B explain-video/scripts/doctor.py --setup --voice off
 python3 -B explain-video/scripts/make_movie.py --replay lesson --out recreated
 
 Replay uses the saved timing and voice. No speech service is required.

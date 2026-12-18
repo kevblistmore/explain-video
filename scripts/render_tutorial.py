@@ -4,7 +4,7 @@
 This renderer is intentionally simple and local-first:
 - Creates an MP4 with burned-in captions and animated whiteboard-style scenes.
 - Generates an SRT subtitle file and Markdown transcript.
-- Optionally uses macOS `say` for narration audio when available.
+- Narrates with local Kokoro by default.
 - Can also export a GIF preview.
 
 Storyboard schema accepts either `scenes` or the v1 `frames` array:
@@ -47,6 +47,9 @@ import urllib.request
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from doctor import DEFAULT_VOICE, VOICES
+from narration import KOKORO_VOICE, OPENAI_VOICE, kokoro_audio, openai_audio
 
 MANIFEST_NAME = ".code-movie-manifest.json"
 ELEVENLABS_API = "https://api.elevenlabs.io/v1/text-to-speech"
@@ -823,6 +826,30 @@ def create_elevenlabs_audio(
     return output
 
 
+def voice_name_for(voice: str, requested: Optional[str] = None) -> Optional[str]:
+    if voice == "off":
+        return None
+    if voice == "elevenlabs":
+        return requested or ELEVENLABS_DEFAULT_VOICE_ID
+    return requested or {"mac": "Samantha", "openai": OPENAI_VOICE}.get(voice, KOKORO_VOICE)
+
+
+def narrate(text: str, base: Path, voice: str, name: Optional[str],
+            elevenlabs_voice_id: str, elevenlabs_model: str) -> Optional[Path]:
+    if voice == "off":
+        return None
+    if voice == "elevenlabs":
+        return create_elevenlabs_audio(text, base.with_suffix(".mp3"), elevenlabs_voice_id, elevenlabs_model)
+    name = voice_name_for(voice, name)
+    if voice == "mac":
+        return create_mac_voice_audio(text, base.with_suffix(".aiff"), name)
+    if voice == "openai":
+        return openai_audio(text, base.with_suffix(".wav"), name)
+    if voice in ("kokoro", "auto"):
+        return kokoro_audio(text, base.with_suffix(".wav"), name)
+    raise ValueError(f"Unsupported voice provider {voice!r}")
+
+
 def render_video(
     data: Dict[str, Any],
     out_mp4: Path,
@@ -836,26 +863,10 @@ def render_video(
 ) -> Dict[str, str]:
     scenes = list(data["scenes"])
     durations = [estimate_duration(s) for s in scenes]
-    audio_path: Optional[Path] = None
-
     full_narration = "\n\n".join(str(s.get("narration", "")).strip() for s in scenes)
-    if voice == "elevenlabs":
-        maybe_audio = create_elevenlabs_audio(
-            full_narration,
-            out_mp4.with_suffix(".mp3"),
-            elevenlabs_voice_id,
-            elevenlabs_model,
-        )
-        if maybe_audio:
-            audio_path = maybe_audio
-        else:
-            print("ElevenLabs synthesis failed. Rendering silent video.", file=sys.stderr)
-    elif voice in {"auto", "mac"}:
-        maybe_audio = create_mac_voice_audio(full_narration, out_mp4.with_suffix(".aiff"), voice_name)
-        if maybe_audio:
-            audio_path = maybe_audio
-        elif voice == "mac":
-            print("Requested mac voice, but macOS `say` was not available or failed. Rendering silent video.", file=sys.stderr)
+    audio_path = narrate(full_narration, out_mp4, voice, voice_name, elevenlabs_voice_id, elevenlabs_model)
+    if voice != "off" and not audio_path:
+        raise ValueError(f"Could not synthesize {voice} narration")
 
     if audio_path:
         audio_duration = ffprobe_duration(audio_path)
@@ -944,8 +955,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--fps", type=int, default=12, help="Frames per second. Default: 12.")
     parser.add_argument("--width", type=int, default=1920, help="Video width. Default: 1920.")
     parser.add_argument("--height", type=int, default=1080, help="Video height. Default: 1080.")
-    parser.add_argument("--voice", choices=["off", "auto", "mac", "elevenlabs"], default="auto", help="Voiceover mode. auto = macOS `say` if available else silent. mac = require `say`. elevenlabs = stream from ElevenLabs (needs ELEVENLABS_API_KEY). off = silent. Default: auto.")
-    parser.add_argument("--voice-name", default="Samantha", help="macOS voice name. Default: Samantha.")
+    parser.add_argument("--voice", choices=(*VOICES, "auto"), default=DEFAULT_VOICE, help="Default: local Kokoro.")
+    parser.add_argument("--voice-name", help="Kokoro, OpenAI or macOS voice name.")
     parser.add_argument("--elevenlabs-voice-id", default=ELEVENLABS_DEFAULT_VOICE_ID, help=f"ElevenLabs voice ID. Default: {ELEVENLABS_DEFAULT_VOICE_ID} (Rachel).")
     parser.add_argument("--elevenlabs-model", default=ELEVENLABS_DEFAULT_MODEL, help=f"ElevenLabs streaming model. Default: {ELEVENLABS_DEFAULT_MODEL}. Other options: eleven_flash_v2_5, eleven_multilingual_v2, eleven_v3.")
     parser.add_argument("--gif", default=None, help="Optional preview GIF output path.")

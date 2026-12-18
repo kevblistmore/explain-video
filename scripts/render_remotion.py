@@ -3,7 +3,7 @@
 
 Same CLI shape as render_tutorial.py — drop-in alternative engine. Uses the
 bundled or checkout React/TSX scenes for animation; reuses the
-Python ElevenLabs/say/ffmpeg/manifest helpers from render_tutorial.py.
+Python narration, ffmpeg and manifest helpers from render_tutorial.py.
 
 Usage:
   python3 render_remotion.py --storyboard ./explainers/foo.visual-plan.json \\
@@ -32,13 +32,12 @@ _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 if (_SCRIPTS.parent / "runtime").is_dir():
     sys.dont_write_bytecode = True
-from doctor import browser_override, remotion_installed, remotion_working_dir, setup_command
+from doctor import DEFAULT_VOICE, VOICES, browser_override, remotion_installed, remotion_working_dir, setup_command
 from render_tutorial import (  # type: ignore  # noqa: E402
     ELEVENLABS_DEFAULT_MODEL,
     ELEVENLABS_DEFAULT_VOICE_ID,
     cleanup_expired,
-    create_elevenlabs_audio,
-    create_mac_voice_audio,
+    narrate,
     estimate_duration,
     load_storyboard,
     record_render,
@@ -86,7 +85,6 @@ def _synthesize_audio_plan(
     """Build a narration track by aligning each decoded beat to the video timeline."""
     if voice == "off":
         return None, None
-    ext = ".mp3" if voice == "elevenlabs" else ".aiff"
     scene_plans: List[Dict[str, Any]] = []
     track = work_dir / "narration_track.wav"
     frame_cursor = 0
@@ -99,14 +97,11 @@ def _synthesize_audio_plan(
                 beat_starts = []
                 beats = _scene_beats(scene)
                 for bi, text in enumerate(beats):
-                    raw = work_dir / f"s{si}_b{bi}{ext}"
-                    if voice == "elevenlabs":
-                        got = create_elevenlabs_audio(text, raw, elevenlabs_voice_id, elevenlabs_model)
-                    else:
-                        got = create_mac_voice_audio(text, raw, voice_name)
+                    raw = work_dir / f"s{si}_b{bi}"
+                    got = narrate(text, raw, voice, voice_name, elevenlabs_voice_id, elevenlabs_model)
                     if not got:
                         return None, None
-                    decoded = raw.with_suffix(".wav")
+                    decoded = raw.with_suffix(".decoded.wav")
                     proc = subprocess.run(
                         ["ffmpeg", "-y", "-i", str(got), "-ar", str(AUDIO_SAMPLE_RATE),
                          "-ac", "2", "-c:a", "pcm_s16le", str(decoded)],
@@ -293,11 +288,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--scale", type=float, default=1.0, help="Output scale factor. Layout is authored at 1920x1080; 0.5 = 960x540, 2.0 = 4K. Default: 1.0.")
     parser.add_argument(
         "--voice",
-        choices=["off", "auto", "mac", "elevenlabs"],
-        default="auto",
-        help="Voiceover mode (same as render_tutorial.py). Default: auto.",
+        choices=(*VOICES, "auto"),
+        default=DEFAULT_VOICE,
+        help="Default: local Kokoro.",
     )
-    parser.add_argument("--voice-name", default="Samantha", help="macOS voice name.")
+    parser.add_argument("--voice-name", help="Kokoro, OpenAI or macOS voice name.")
     parser.add_argument("--elevenlabs-voice-id", default=ELEVENLABS_DEFAULT_VOICE_ID)
     parser.add_argument("--elevenlabs-model", default=ELEVENLABS_DEFAULT_MODEL)
     parser.add_argument("--gif", default=None, help="Optional preview GIF output path.")
@@ -342,7 +337,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             storyboard["scenes"], args.voice, args.voice_name, args.elevenlabs_voice_id,
             args.elevenlabs_model, args.fps, workspace,
         )
-        if audio_path is None and args.voice in {"mac", "elevenlabs"}:
+        if audio_path is None and args.voice != "off":
             raise SystemExit(f"Could not synthesize {args.voice} narration")
         fallback_durations = [
             scene["duration_s"] if scene.get("diagram") == "stage" else estimate_duration(scene)

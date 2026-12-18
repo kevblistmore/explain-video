@@ -1,0 +1,14 @@
+# Keep local credentials and private replay archives out of examples.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+recreate.zip
+
+# Local dependencies and downloaded voice assets.
+.venv/
+__pycache__/
+node_modules/
+*.onnx
+voices-*.bin
